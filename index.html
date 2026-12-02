@@ -184,11 +184,11 @@ $$('#th,#thS').forEach(b=>b.onclick=()=>setTheme(curTheme()=='dark'?'light':'dar
 
 /* ---------- database condiviso (Firestore) + fallback locale ---------- */
 let unsub=null,fdb=null;
-const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE-143';
+const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
 const col=()=>fdb.collection('rooms').doc(roomId()).collection('items');
 function connect(){
   if(unsub){unsub();unsub=null}
-  const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ')&&window.firebase;
+  const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('INSERISCI')&&window.firebase;
   if(!ok){S.live=false;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
   try{
     if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
