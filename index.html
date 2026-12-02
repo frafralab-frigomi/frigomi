@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="FrigoMì">
 <meta name="theme-color" content="#F97316" id="tc">
 <title>FrigoMì • Vinc &amp; Peppe</title>
-<link rel="icon" id="fav" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" id="ati" href="apple-touch-icon.png">
+<link rel="icon" id="fav" type="image/png" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" id="ati" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#FFFBF7;--card:#fff;--tx:#2B1A10;--mut:#8A7566;--line:#F3E4D6;--o:#F97316;--o2:#EA580C;--glass:rgba(255,251,247,.78);--soft:#FFF1E6;--red:#DC2626;--grn:#16A34A;--sh:0 6px 22px rgba(194,65,12,.09);color-scheme:light}
@@ -41,10 +41,12 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .hint{font-size:11px;color:var(--mut)}
 /* ---- header ---- */
 header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border-bottom:1px solid var(--line)}
-.hr{display:flex;align-items:center;gap:6px}.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}.brand img{width:38px;height:38px;border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(234,88,12,.35)}
-.t b{font-size:19px;letter-spacing:-.5px;display:block;line-height:1.1}.t small{color:var(--mut);font-size:11px;white-space:nowrap}
-.hb{height:36px;min-width:36px;padding:0 9px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap}
-.hb img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;outline:2px solid var(--o)}
+.hr{display:flex;align-items:center;gap:5px}.brand{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;overflow:hidden}.brand .lg{position:relative;flex:none;display:block}.t{min-width:0;overflow:hidden}
+#dot,#cdot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--bg);background:#9CA3AF}#dot.on,#cdot.on{background:#22C55E}#dot.off,#cdot.off{background:#F59E0B}.brand img{width:38px;height:38px;border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(234,88,12,.35)}
+.t b{font-size:19px;letter-spacing:-.5px;display:block;line-height:1.1}.t small{color:var(--mut);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{flex:none;position:relative;height:36px;min-width:36px;padding:0 8px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap}
+.hb img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;outline:2px solid var(--o)}#me{padding:0;width:36px}#me img{width:30px;height:30px}#dn{font-size:17px}
+.nb{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 10px/14px sans-serif;text-align:center;padding:0 4px;border:2px solid var(--bg);box-sizing:border-box}
 #q{width:100%;margin-top:8px;height:40px;border-radius:14px;border:0;background:var(--soft);padding:0 14px;outline:0;font-size:15px}#q:focus{box-shadow:0 0 0 2px var(--o)}
 main{padding:12px 14px calc(env(safe-area-inset-bottom) + 160px);max-width:640px;margin:auto}
 .gh{font-size:13px;font-weight:800;color:var(--mut);margin:14px 4px 8px}
@@ -76,7 +78,9 @@ nav em{position:absolute;top:0;left:55%;min-width:18px;height:18px;border-radius
 .sh h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
 .steps{display:flex;gap:6px;margin-bottom:12px}.steps button{flex:1;text-align:left;padding:8px 10px;border-radius:14px;background:var(--soft);color:var(--mut);font-size:12px;font-weight:700}.steps button b{display:block;font-size:10px;opacity:.8}.steps .on{background:var(--o);color:#fff}.steps .dn{color:var(--o2)}
 #rd,#vid{width:100%;border-radius:20px;overflow:hidden;background:#000;min-height:150px}#vid{height:200px;object-fit:cover;filter:grayscale(1) contrast(1.8)}
-.cam{position:relative}.cam:after{content:"";position:absolute;left:50%;top:50%;width:62%;height:78px;transform:translate(-50%,-50%);border:2px dashed var(--o);border-radius:14px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.cam{position:relative}.cam{border-radius:20px;overflow:hidden}.cam:after{content:"";position:absolute;left:8%;top:33%;width:84%;height:34%;border:2.5px dashed var(--o);border-radius:14px;pointer-events:none}.cam.bc:after{display:none}
+#bv{width:100%;height:270px;object-fit:cover;display:block;background:#000}.hintbar{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;text-align:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.it.cr{display:flex;align-items:center;gap:11px;padding:9px 12px;cursor:pointer}.cr .im{width:54px;height:54px;font-size:25px}.cr .in{min-width:0}.cr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.chev{margin-left:auto;color:var(--mut);font-size:22px;line-height:1;flex:none}.r1 .chev{align-self:flex-start;margin-top:4px;transform:rotate(-90deg)}.exp .chev{color:#FECACA}
 #rd video{object-fit:cover!important}
 .fld{width:100%;height:48px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;outline:0;margin-top:10px;font-size:16px}.fld:focus{border-color:var(--o)}
 .big{height:58px;font-size:26px;font-weight:800;letter-spacing:2px;text-align:center;font-variant-numeric:tabular-nums}
@@ -112,8 +116,8 @@ ol{padding-left:20px;line-height:1.65}
 <section id="app" class="hide">
   <header>
     <div class="hr">
-      <div class="brand"><img src="logo.jpg" alt="" onerror="this.remove()"><div class="t"><b>FrigoMì</b><small id="sub">Vinc &amp; Peppe • Milano</small></div></div>
-      <button class="hb" id="dn">🍽️ 19:00</button>
+      <div class="brand"><span class="lg"><img src="logo.jpg" alt="" onerror="this.remove()"><i id="dot"></i></span><div class="t"><b>FrigoMì</b><small id="sub">Vinc &amp; Peppe • Milano</small></div></div>
+      <button class="hb" id="dn" aria-label="Cena ore 19:00">🔔</button>
       <button class="hb" id="th" aria-label="Cambia tema"></button>
       <button class="hb" id="st" aria-label="Impostazioni">⚙️</button>
       <button class="hb" id="me" aria-label="Cambia profilo"></button>
@@ -130,6 +134,10 @@ ol{padding-left:20px;line-height:1.65}
   </nav>
 </section>
 
+<section id="cena" class="hide">
+  <header><div class="hr"><div class="brand"><span class="lg"><img src="logo.jpg" alt="" onerror="this.remove()"><i id="cdot"></i></span><div class="t"><b>Stasera si cucina 🍽️</b><small id="cdate"></small></div></div></div></header>
+  <main id="clist"></main>
+</section>
 <div id="md" class="hide"></div>
 <div id="toast" class="hide"></div>
 
@@ -137,7 +145,7 @@ ol{padding-left:20px;line-height:1.65}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
 <script>
 /* 🔥 FIREBASE: la configurazione si inserisce nel file firebase-config.js (stessa cartella, vedi GUIDA.md).
@@ -161,19 +169,6 @@ const fs=s=>s.split('-').reverse().slice(0,2).join('/');
 const minD=(a,b)=>a<b?a:b;
 const imgFail="this.outerHTML='<div class=im>🍽️</div>'";
 
-/* ---------- icona app generata con canvas (512×512) ---------- */
-(function(){
-  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#FB923C');g.addColorStop(.5,'#F97316');g.addColorStop(1,'#C2410C');x.fillStyle=g;x.fillRect(0,0,512,512);
-  const r=x.createRadialGradient(390,100,10,390,100,230);r.addColorStop(0,'rgba(255,255,255,.3)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,512,512);
-  const rr=(a,b,w,h,q,f)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,q):x.rect(a,b,w,h);x.fillStyle=f;x.fill()};
-  rr(146,70,220,372,44,'#FFF7ED');rr(146,198,220,12,0,'#FDBA74');rr(176,112,16,50,8,'#EA580C');rr(176,240,16,90,8,'#EA580C');
-  x.fillStyle='#38BDF8';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?11:32;x.lineTo(310+Math.cos(a)*q,138+Math.sin(a)*q)}x.fill();
-  x.fillStyle='#22C55E';x.beginPath();x.moveTo(250,390);x.quadraticCurveTo(268,300,340,306);x.quadraticCurveTo(334,386,250,390);x.fill();
-  x.strokeStyle='#FFF7ED';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(262,382);x.lineTo(316,330);x.stroke();
-  const u=c.toDataURL('image/png');$('#ati').href=u;$('#fav').href=u;
-})();
-
 /* ---------- tema salvato per utente ---------- */
 const curTheme=()=>document.documentElement.dataset.theme;
 function setTheme(t,save){document.documentElement.dataset.theme=t;$$('#th,#thS').forEach(b=>b.textContent=t=='dark'?'☀️':'🌙');
@@ -189,16 +184,23 @@ const col=()=>fdb.collection('rooms').doc(roomId()).collection('items');
 function connect(){
   if(unsub){unsub();unsub=null}
   const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('INSERISCI')&&window.firebase;
-  if(!ok){S.live=false;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
+  if(!ok){S.live=false;S.ready=true;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
   try{
     if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
     fdb=firebase.firestore();
     try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
     firebase.auth().signInAnonymously().then(()=>{
-      unsub=col().onSnapshot(sn=>{S.live=true;S.items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{S.live=false;toast('Errore sync: '+e.code);render()});
-    }).catch(e=>toast('Accesso Firebase fallito: '+e.code));
+      unsub=col().onSnapshot(sn=>{S.live=true;S.ready=true;S.items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{S.live=false;S.ready=true;toast(fbErr(e));render()});
+    }).catch(e=>{S.ready=true;toast(fbErr(e));render()});
   }catch(e){toast('Configurazione Firebase non valida')}
 }
+function fbErr(e){const c=(e&&e.code)||'',m=(e&&e.message)||'';
+  if(/operation-not-allowed|admin-restricted/.test(c))return '⚠️ Firebase: abilita Authentication → Accesso anonimo';
+  if(/permission-denied/.test(c))return '⚠️ Firebase: pubblica le regole Firestore (file firestore.rules)';
+  if(/api-key|referer/i.test(c+m))return '⚠️ Chiave API non valida o bloccata: controlla firebase-config.js e le restrizioni della chiave';
+  if(/failed-precondition|not-found/.test(c))return '⚠️ Firebase: crea il database Firestore';
+  if(/network|unavailable/.test(c))return '🟡 Rete assente: uso i dati salvati';
+  return '⚠️ Errore Firebase: '+(c||m)}
 function save(it){
   if(S.live){col().doc(it.id).set(it);return}
   const i=S.items.findIndex(x=>x.id==it.id);i<0?S.items.push(it):S.items[i]=it;localStorage.frigomi_local=JSON.stringify(S.items);render();
@@ -211,14 +213,22 @@ function del(it){
 /* ---------- lista prodotti ---------- */
 const matches=i=>{const q=S.q.toLowerCase();return !q||[i.name,i.brand,i.generic,P[i.by]?.n].join(' ').toLowerCase().includes(q)};
 const grp=d=>d<0?'⚠️ Scaduti':d<=3?'🔥 Da consumare presto':d<=7?'📅 Questa settimana':'🗓️ Più avanti';
+function renderCena(){
+  const l=S.items.filter(i=>diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
+  $('#cdate').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  $('#cdot').className=S.live?(navigator.onLine?'on':'off'):'';
+  const row=i=>{const d=diff(i.expiry),p=P[i.by]||{n:''};return `<article class="it cr ${d<0?'exp':d==0?'today':'soon'}">${i.img?`<img class="im" src="${esc(i.img)}" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}<div class="in"><div class="nm">${esc(i.generic||i.name)}${i.qty>1?' ×'+i.qty:''}</div><div class="mu">${d<0?'⚠️ scaduto da '+(-d)+(-d==1?' giorno':' giorni'):d==0?'🚨 scade oggi':d==1?'scade domani':'scade tra '+d+' giorni'} • ${SEC[i.section]}${p.n?' • '+p.n:''}</div></div></article>`};
+  $('#clist').innerHTML=(!S.ready?'<div class="empty"><big>⏳</big><b>Sincronizzo con il frigo…</b></div>':l.length?`<div class="sech"><h2>${l.length} ${l.length==1?'prodotto da usare':'prodotti da usare'}</h2><p>Scaduti o in scadenza entro 48 ore</p></div>`+l.map(row).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente in scadenza nelle prossime 48 ore</div>')+'<button class="btn" data-go>Apri FrigoMì</button>';
+}
 function render(){
+  if(S.view=='cena'){renderCena();return}
   if(!S.u)return;
   const all=S.items.filter(matches),srt=(a,b)=>a.expiry.localeCompare(b.expiry);
   const by=t=>t=='scad'?all.filter(i=>diff(i.expiry)<=30).sort(srt):all.filter(i=>i.section==t).sort(srt);
   const cnt=t=>t=='scad'?S.items.filter(i=>diff(i.expiry)<=30).length:S.items.filter(i=>i.section==t).length;
   $$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==S.tab);b.querySelector('em').textContent=cnt(b.dataset.t)});
-  $('#sub').textContent='Vinc & Peppe '+(S.live?(navigator.onLine?'🟢':'🟡'):'📴');
-  const u2=S.items.filter(i=>diff(i.expiry)<=2).length;$('#dn').textContent='🍽️ 19:00'+(u2?' • '+u2:'');
+  $('#sub').textContent='Vinc & Peppe';$('#dot').className=S.live?(navigator.onLine?'on':'off'):'';$('#dot').title=S.live?'Sincronizzazione live':'Modalità locale';
+  const u2=S.items.filter(i=>diff(i.expiry)<=2).length;$('#dn').innerHTML='🔔'+(u2?`<b class="nb">${u2}</b>`:'');
   const l=by(S.tab),gs=new Set(l.map(i=>grp(diff(i.expiry)))),multi=gs.size>1;let last='';
   $('#list').innerHTML=head()+(l.length?l.map(i=>{const g=grp(diff(i.expiry));const h=multi&&g!=last?`<div class="gh">${g}</div>`:'';last=g;return h+card(i)}).join(''):
    `<div class="empty"><big>${S.q?'🔎':S.tab=='scad'?'🎉':'🫙'}</big><b>${S.q?'Nessun risultato':S.tab=='scad'?'Zero sprechi!':'Qui non c’è niente'}</b>${S.q?'Prova con un altro nome':S.tab=='scad'?'Niente scaduto o in scadenza nei prossimi 30 giorni':'Tocca “Aggiungi Cibo” per iniziare'}</div>`);
@@ -228,6 +238,11 @@ function head(){const[t,s]=TT[S.tab];let x=`<div class="sech"><h2>${t}</h2><p>${
   if(S.tab=='scad'&&!S.q){const ds=S.items.map(i=>diff(i.expiry)),n=f=>ds.filter(f).length;x+=`<div class="stats"><div class="stat r"><b>${n(d=>d<0)}</b><span>Scaduti</span></div><div class="stat a"><b>${n(d=>d>=0&&d<=2)}</b><span>Entro 48 ore</span></div><div class="stat"><b>${n(d=>d>2&&d<=30)}</b><span>Entro 30 giorni</span></div></div>`}
   return x}
 function card(i){
+  if(S.open==i.id)return cardFull(i);
+  const d=diff(i.expiry),ex=d<0,name=i.generic||i.name;
+  return `<article class="it cr ${ex?'exp':d==0?'today':d<=3?'soon':''}" data-id="${esc(i.id)}" data-a="tg">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}<div class="in"><div class="nm">${esc(name)}</div><div class="mu">📅 ${fmt(i.expiry)} • ${SEC[i.section]}</div></div><span class="chev">›</span></article>`;
+}
+function cardFull(i){
   const d=diff(i.expiry),ex=d<0;
   const u=ex?`<span class="bd r">⚠️ SCADUTO DA ${-d} ${-d==1?'GIORNO':'GIORNI'}</span>`:d==0?'<span class="bd r" style="background:#FEE2E2!important">🚨 Scade oggi</span>':d<=3?`<span class="bd a">${d==1?'Scade domani':'Scade tra '+d+' giorni'}</span>`:d<=30?`<span class="bd a" style="background:var(--soft);color:var(--o2)">Tra ${d} giorni</span>`:`<span class="bd g">Tra ${d} giorni</span>`;
   const w=i.thawedAt&&i.section=='frigo'?`<span class="bd w">🔥 Scongelato il ${fs(i.thawedAt)} • Non ricongelare</span>`:'';
@@ -237,14 +252,15 @@ function card(i){
   const name=i.generic||i.name,sub=[i.name&&i.name!=name?i.name:'',i.brand].filter(Boolean).join(' • ');
   const acts=ex?`<button class="no" data-a="trash">🗑️ Buttato</button><button class="ok" data-a="done">✅ Consumato</button>`:
    (i.section!='freezer'?`<button data-a="open">🔓 Aperto</button><button data-a="freeze">🧊 Congela</button>`:`<button data-a="thaw">🔥 Scongela</button>`)+`<button class="ok" data-a="done">✅ Finito</button><button data-a="trash">🗑️ Buttato</button>`;
-  return `<article class="it ${ex?'exp':d==0?'today':d<=3?'soon':''}" data-id="${esc(i.id)}"><div class="r1">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}
-  <div class="in"><div class="nm">${esc(name)}</div><div class="mu">${esc(sub)}</div>${u}<span class="bd">${SEC[i.section]}</span>${o}${z}${w}</div><button class="ed" data-a="edit" aria-label="Modifica">✏️</button></div>
+  return `<article class="it ${ex?'exp':d==0?'today':d<=3?'soon':''}" data-id="${esc(i.id)}"><div class="r1" data-a="tg" style="cursor:pointer">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}
+  <div class="in"><div class="nm">${esc(name)}</div><div class="mu">${esc(sub)}</div>${u}<span class="bd">${SEC[i.section]}</span>${o}${z}${w}</div><button class="ed" data-a="edit" aria-label="Modifica">✏️</button><span class="chev">›</span></div>
   <div class="r2"><div class="st"><button data-a="m" aria-label="Meno">−</button><span>${i.qty}</span><button data-a="p" aria-label="Più">+</button></div><div class="mu">📅 <b>${fmt(i.expiry)}</b> <span class="by bd" style="color:var(--tx)"><img src="${p.img}" alt="" onerror="this.remove()">${p.n}</span></div></div>
   <div class="ac">${acts}</div></article>`;
 }
 $('#list').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const it=S.items.find(x=>x.id==b.closest('.it').dataset.id);if(!it)return;const a=b.dataset.a,t=today(),n={...it};
+  if(a=='tg'){S.open=S.open==it.id?null:it.id;render();return}
   if(a=='edit')return editItem(it);
   if(a=='p'||a=='m'){n.qty=Math.max(1,it.qty+(a=='p'?1:-1));save(n)}
   else if(a=='open'){n.openedAt=t;n.expiry=minD(it.expiry,addD(t,3));save(n);toast('🔓 Aperto: da consumare entro il '+fmt(n.expiry))}
@@ -272,12 +288,12 @@ function editItem(it){
   };
 }
 let tt;function toast(m,undo){const e=$('#toast');e.innerHTML=`<span>${esc(m)}</span>${undo?'<button>Annulla</button>':''}`;e.classList.remove('hide');
-  if(undo)e.querySelector('button').onclick=()=>{undo();e.classList.add('hide')};clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),undo?4500:2800)}
+  if(undo)e.querySelector('button').onclick=()=>{undo();e.classList.add('hide')};clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),undo?4500:(String(m).startsWith('⚠️')?7000:2800))}
 
 /* ---------- profili ---------- */
 function enter(u){
   S.u=u;setTheme(localStorage['frigomi_theme_'+u]||curTheme());localStorage.frigomi_last_user=u;
-  $('#me').innerHTML=`<img src="${P[u].img}" alt="" onerror="this.remove()">${P[u].n}`;
+  $('#me').innerHTML=`<img src="${P[u].img}" alt="${P[u].n}" onerror="this.replaceWith('${P[u].n[0]}')">`;$('#me').title=P[u].n;
   $('#start').classList.add('hide');$('#app').classList.remove('hide');connect();scrollTo(0,0);setTimeout(dinnerAuto,2200);
 }
 function dinnerAuto(){const k='frigomi_dinner_'+today()+'_'+S.u;
@@ -291,21 +307,24 @@ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t
 $('#q').oninput=e=>{S.q=e.target.value;render()};
 
 /* ---------- modali ---------- */
-let scanner=null,stream=null,ocrBusy=false;
+let scanner=null,stream=null,ocrBusy=false,scanTimer=null;
 const md=$('#md');
 function openModal(h){md.innerHTML=`<div class="sh">${h}</div>`;md.classList.remove('hide')}
-async function stopCams(){if(scanner){try{await scanner.stop()}catch(e){}scanner=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function stopCams(){clearInterval(scanTimer);scanTimer=null;if(scanner){try{await scanner.stop()}catch(e){}scanner=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function closeModal(){stopCams();md.classList.add('hide');md.innerHTML=''}
 md.onclick=e=>{if(e.target==md)closeModal()};
+$('#clist').onclick=e=>{if(e.target.closest('[data-go]'))location.href=location.origin+location.pathname};
 
+const cenaLink=()=>location.origin+location.pathname+'?vista=cena&stanza='+encodeURIComponent(roomId());
 $('#dn').onclick=()=>{
   const l=S.items.filter(i=>diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
   openModal(`<h2>🍽️ Cosa cuciniamo stasera?</h2><div class="mu">Scaduti o in scadenza entro 48 ore</div>
   ${l.length?l.map(i=>{const d=diff(i.expiry);return `<div class="it ${d<0?'exp':'soon'}" style="margin-top:10px"><b>${esc(i.generic||i.name)}</b> ×${i.qty}<div class="mu">${SEC[i.section]} • ${d<0?'scaduto da '+(-d)+' gg':d==0?'scade oggi':'scade tra '+d+' gg'} • messo da ${P[i.by]?.n||'?'}</div></div>`}).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente da salvare stasera</div>'}
   <h2 style="margin-top:22px;font-size:18px">⏰ Promemoria automatico alle 19:00</h2>
-  <ol><li>Apri <b>Comandi Rapidi</b> → <b>Automazione</b> → <b>+</b></li><li><b>Ora del giorno</b> → 19:00 → <b>Ogni giorno</b> → <b>Esegui subito</b></li><li>Aggiungi <b>Mostra notifica</b> e <b>Apri URL</b>, poi incolla il link di FrigoMì</li></ol>
-  <button class="btn" id="cp">📋 Copia il link di FrigoMì</button><button class="btn s" onclick="closeModal()">Chiudi</button>`);
-  $('#cp').onclick=()=>{const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
+  <ol><li>Copia il link qui sotto: apre direttamente questa lista (scaduti e in scadenza entro 48 ore).</li><li>Comandi Rapidi → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b> → 19:00 → <b>Ogni giorno</b></li><li>Scegli <b>Chiedi prima di eseguire</b>: alle 19 arriva una notifica e toccandola si apre la lista.</li><li>Come azione aggiungi <b>Apri URL</b> e incolla il link.</li></ol>
+  <button class="btn" id="cp">📋 Copia il link della lista cena</button><button class="btn s" id="cv">👀 Apri ora la lista cena</button><button class="btn s" onclick="closeModal()">Chiudi</button>`);
+  $('#cv').onclick=()=>{location.href=cenaLink()};
+  $('#cp').onclick=()=>{const u=cenaLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
 };
 $('#st').onclick=()=>{
   openModal(`<h2>⚙️ Impostazioni</h2><div class="mu">Codice Stanza Casa: chi usa lo stesso codice condivide l’inventario.</div>
@@ -329,16 +348,20 @@ function go(n){
 function wiz(){
   stopCams();
   if(W.step==1){
-    openModal(`${stepsBar(1)}<div class="mu">Inquadra il codice a barre del prodotto</div><div class="cam" style="margin-top:8px"><div id="rd"></div></div>
+    openModal(`${stepsBar(1)}<div class="mu">Inquadra il codice a barre del prodotto</div><div class="cam bc" style="margin-top:8px"><div id="rd"><video id="bv" playsinline muted autoplay></video></div><div class="hintbar" id="bh">Inquadra il codice, anche in verticale</div></div>
+    <div class="row"><button class="btn s" id="rs" style="margin-top:8px;height:42px">🔄 Riscansiona</button><button class="btn s" id="bp" style="margin-top:8px;height:42px">🖼️ Da foto</button></div><input type="file" id="bf" accept="image/*" class="hide">
     <div class="pv ${W.generic||W.name?'':'hide'}" id="pv"></div>
     <input class="fld" id="mn" placeholder="Scrivi codice a barre o nome prodotto" enterkeyhint="search" autocomplete="off">
     <div class="mu" style="margin:4px 4px 0">Solo numeri = cerco online • testo = nome del prodotto</div>
     <div class="row"><button class="btn s" id="go">🔍 Cerca / Usa</button><button class="btn" id="nx">Continua →</button></div><button class="btn s" onclick="closeModal()" style="height:42px">Annulla</button>`);
     prev();$('#mn').onkeydown=e=>{if(e.key=='Enter')manual()};$('#go').onclick=manual;
     $('#nx').onclick=()=>{const v=$('#mn').value.trim();if(!(W.generic||W.name)&&/^\d{8,14}$/.test(v))return lookup(v);go(2)};
+    $('#rs').onclick=async()=>{await stopCams();W.code='';startScan()};
+    $('#bp').onclick=()=>$('#bf').click();
+    $('#bf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const t=decodeCanvas(c);t?onCode(t):toast('Codice non letto: riprova più vicino o scrivilo qui sotto')};im.src=URL.createObjectURL(f)};
     startScan();
   }else if(W.step==2){
-    openModal(`${stepsBar(2)}<div class="mu">Inquadra la data di scadenza stampata sulla confezione</div>
+    openModal(`${stepsBar(2)}<div class="mu">Metti la data dentro il riquadro tratteggiato e premi «Leggi data»</div>
     <div class="cam" style="margin-top:8px"><video id="vid" playsinline muted style="display:block"></video></div>
     <div class="row"><button class="btn s" id="ocr">📸 Leggi data</button><button class="btn s" id="gal">🖼️ Da galleria</button></div>
     <input type="file" id="fl" accept="image/*" class="hide">
@@ -349,7 +372,7 @@ function wiz(){
     dd.oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2');W.exp=e.target.value;chk()};chk();
     $('#sk').onclick=()=>{W.exp='';W.step=3;wiz()};
     $('#nx').onclick=()=>go(3);$('#bk').onclick=()=>go(1);
-    $('#ocr').onclick=()=>{const v=$('#vid');if(!v||!v.videoWidth)return toast('Fotocamera non pronta');const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);ocr(c)};
+    $('#ocr').onclick=()=>{const v=$('#vid');if(!v||!v.videoWidth)return toast('Fotocamera non pronta');ocr(cropGuide(v),true)};
     $('#gal').onclick=()=>$('#fl').click();
     $('#fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,1600/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ocr(c)};im.src=URL.createObjectURL(f)};
     navigator.mediaDevices?.getUserMedia({video:{facingMode:'environment'}}).then(s=>{const v=$('#vid');if(!v||W.step!=2){s.getTracks().forEach(t=>t.stop());return}stream=s;v.srcObject=s;v.play()}).catch(()=>{const v=$('#vid');if(v)v.outerHTML='<div class="mu" style="padding:30px 10px;text-align:center">Fotocamera non disponibile: usa la galleria o scrivi la data.</div>'});
@@ -399,25 +422,104 @@ async function lookup(code){
     if(W.step==1){prev();toast('✅ Trovato: '+(W.generic||W.name))}
   }catch(e){W.name=W.name||'';if(W.step==1){toast('Codice non trovato: scrivi cos’è il prodotto');W.generic=W.generic||'';$('#pv')?.classList.remove('hide');prev();$('#gn')?.focus()}}
 }
-function startScan(){
-  if(!window.Html5Qrcode){$('#rd').innerHTML='<div class="mu" style="padding:30px 10px;text-align:center;color:#fff">Scanner non disponibile: scrivi codice o nome.</div>';return}
-  scanner=new Html5Qrcode('rd');
-  scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:110}},txt=>{if(txt==W.code)return;W.code=txt;if(navigator.vibrate)navigator.vibrate(60);lookup(txt)},()=>{}).catch(()=>{const r=$('#rd');if(r)r.innerHTML='<div class="mu" style="padding:30px 10px;text-align:center;color:#fff">Fotocamera non disponibile: consenti l’accesso oppure scrivi codice/nome.</div>'});
+let zh=null,zr=null;
+function zx(){if(zr||!window.ZXing)return zr;const Z=ZXing;zh=new Map();zh.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.ITF]);zh.set(Z.DecodeHintType.TRY_HARDER,true);zr=new Z.MultiFormatReader();return zr}
+/* legge tutto il fotogramma, provando il codice sia orizzontale (0°) sia verticale (90°) */
+function decodeCanvas(c){
+  const r=zx();if(!r)return null;
+  for(const rot of [0,90]){
+    let cv=c;
+    if(rot){cv=document.createElement('canvas');cv.width=c.height;cv.height=c.width;const x=cv.getContext('2d');x.translate(cv.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0)}
+    const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,g=new Uint8ClampedArray(cv.width*cv.height);
+    for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+    try{const res=r.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.RGBLuminanceSource(g,cv.width,cv.height))),zh);if(res)return res.getText()}catch(e){}
+  }
+  return null;
 }
-async function ocr(c){
+function onCode(t){
+  clearInterval(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}
+  if(navigator.vibrate)navigator.vibrate(60);W.code=t;const h=$('#bh');if(h)h.textContent='✅ Letto: '+t;lookup(t);
+}
+async function startScan(){
+  const v=$('#bv'),h=$('#bh');if(!v)return;
+  if(!window.ZXing){h.textContent='Scanner non disponibile: scrivi codice o nome';return}
+  if(!navigator.mediaDevices?.getUserMedia){h.textContent='Fotocamera non disponibile: scrivi codice o nome';return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  catch(e){h.textContent='Consenti la fotocamera oppure scrivi codice o nome';return}
+  if(W.step!=1||!$('#bv')){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+  v.srcObject=stream;v.muted=true;try{await v.play()}catch(e){}
+  try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let busy=false;
+  scanTimer=setInterval(()=>{
+    if(busy||!v.videoWidth)return;busy=true;
+    const k=Math.min(1,1000/v.videoWidth);cv.width=Math.round(v.videoWidth*k);cv.height=Math.round(v.videoHeight*k);
+    cx.drawImage(v,0,0,cv.width,cv.height);const t=decodeCanvas(cv);busy=false;if(t)onCode(t);
+  },170);
+}
+/* ---------- OCR data di scadenza ---------- */
+function cropGuide(v){ // ritaglia solo il riquadro tratteggiato (8% / 33% / 84% × 34% del video visibile)
+  const cw=v.clientWidth,ch=v.clientHeight,vw=v.videoWidth,vh=v.videoHeight,s=Math.max(cw/vw,ch/vh),ox=(vw*s-cw)/2,oy=(vh*s-ch)/2;
+  const sx=(cw*.08+ox)/s,sy=(ch*.33+oy)/s,sw=cw*.84/s,sh=ch*.34/s,k=Math.min(3,1400/sw),c=document.createElement('canvas');
+  c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return c}
+function prep(c,mode){ // grigio → contrasto → soglia adattiva (mode: bin | inv | gray)
+  const w=c.width,h=c.height,o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0);
+  const im=x.getImageData(0,0,w,h),d=im.data,g=new Float32Array(w*h),hist=new Uint32Array(256);
+  for(let i=0,j=0;i<d.length;i+=4,j++){g[j]=d[i]*.299+d[i+1]*.587+d[i+2]*.114;hist[g[j]|0]++}
+  let lo=0,hi=255,a=0;const n=g.length;for(let q=0;q<256;q++){a+=hist[q];if(a>n*.02){lo=q;break}}a=0;for(let q=255;q>=0;q--){a+=hist[q];if(a>n*.02){hi=q;break}}
+  const sc=255/Math.max(40,hi-lo);for(let j=0;j<n;j++)g[j]=Math.max(0,Math.min(255,(g[j]-lo)*sc));
+  if(mode!='gray'){
+    const W1=w+1,I=new Float64Array(W1*(h+1));
+    for(let y=0;y<h;y++){let r=0;for(let xx=0;xx<w;xx++){r+=g[y*w+xx];I[(y+1)*W1+xx+1]=I[y*W1+xx+1]+r}}
+    const R=Math.max(10,Math.round(Math.min(w,h)/8)),out=new Float32Array(n);
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const x0=Math.max(0,xx-R),x1=Math.min(w,xx+R+1),y0=Math.max(0,y-R),y1=Math.min(h,y+R+1);
+      const m=(I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0])/((x1-x0)*(y1-y0));out[y*w+xx]=g[y*w+xx]<m-12?0:255}
+    g.set(out);
+  }
+  if(mode=='inv')for(let j=0;j<n;j++)g[j]=255-g[j];
+  for(let i=0,j=0;i<d.length;i+=4,j++){d[i]=d[i+1]=d[i+2]=g[j];d[i+3]=255}
+  x.putImageData(im,0,0);
+  const f=document.createElement('canvas');f.width=w+48;f.height=h+48;const fx=f.getContext('2d');fx.fillStyle='#fff';fx.fillRect(0,0,f.width,f.height);fx.drawImage(o,24,24);return f}
+const MESI={GEN:1,FEB:2,MAR:3,APR:4,MAG:5,GIU:6,LUG:7,AGO:8,SET:9,OTT:10,NOV:11,DIC:12,JAN:1,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10};
+/* trova tutte le date nel testo e tiene solo quelle da OGGI in poi (max 10 anni); restituisce le ISO ordinate */
+function findDates(t){
+  const t0=today(),max=addD(t0,3660),out=[];
+  const add=(d,m,y,monthOnly)=>{y=+y;m=+m;d=+d;if(y<100)y+=2000;if(!(m>=1&&m<=12&&y>=2000&&y<=2100))return;if(monthOnly)d=new Date(y,m,0).getDate();
+    if(!(d>=1&&d<=31))return;const o=new Date(y,m-1,d);if(o.getMonth()!=m-1)return;const k=iso(o);if(k>=t0&&k<=max)out.push(k)};
+  const fix=z=>String(z).replace(/O/g,'0').replace(/[IL]/g,'1');
+  const raw=String(t).toUpperCase();let num=raw.replace(/O/g,'0').replace(/[IL|]/g,'1'),m;
+  const full=/(?:^|\D)(\d{1,2})\s*[\/.\-:\s]\s*(\d{1,2})\s*[\/.\-:\s]\s*(\d{4}|\d{2})(?!\d)/g;
+  while((m=full.exec(num)))add(m[1],m[2],m[3]);
+  num=num.replace(full,' ');
+  const my=/(?:^|\D)(\d{1,2})\s*[\/.\-:]\s*(\d{4}|\d{2})(?!\d)/g;while((m=my.exec(num)))add(1,m[1],m[2],true);
+  const cp=/(?:^|\D)(\d{2})(\d{2})(20\d{2})(?!\d)/g;while((m=cp.exec(num)))add(m[1],m[2],m[3]);
+  const mn=/(?:^|[^A-Z0-9])([0-9OIL]{1,2})?\s*[\/.\-\s]?\s*(GEN|FEB|MAR|APR|MAG|GIU|LUG|AGO|SET|OTT|NOV|DIC|JAN|MAY|JUN|JUL|AUG|SEP|OCT)[A-Z]*\.?\s*[\/.\-\s']?\s*([0-9OIL]{2,4})(?!\d)/g;
+  while((m=mn.exec(raw))){const d=m[1]?fix(m[1]):'',y=fix(m[3]);if(/^\d+$/.test(y)&&(!d||/^\d+$/.test(d)))add(d||1,MESI[m[2]],y,!d)}
+  return [...new Set(out)].sort();
+}
+let ocrW=null;
+async function ocr(c,band){
   if(ocrBusy)return;if(!window.Tesseract)return toast('OCR non disponibile');
-  const x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data;
-  for(let i=0;i<d.length;i+=4){let g=d[i]*.3+d[i+1]*.59+d[i+2]*.11;g=Math.max(0,Math.min(255,(g-128)*1.8+128));d[i]=d[i+1]=d[i+2]=g}x.putImageData(im,0,0);
-  ocrBusy=true;toast('🔎 Leggo la data…');
+  ocrBusy=true;let res=null;
   try{
-    const{data}=await Tesseract.recognize(c,'eng');const t=data.text.replace(/[Oo]/g,'0').replace(/[lI|]/g,'1');
-    let m=/(\d{1,2})[\/.\-\s](\d{1,2})[\/.\-\s](\d{4}|\d{2})\b/.exec(t),r=null;
-    if(m){let y=+m[3];if(y<100)y+=2000;r=parseD(`${m[1]}/${m[2]}/${y}`)}
-    else if(m=/(\d{1,2})[\/.\-](\d{4}|\d{2})\b/.exec(t)){let y=+m[2];if(y<100)y+=2000;r=parseD(`${new Date(y,+m[1],0).getDate()}/${m[1]}/${y}`)}
-    const dd=$('#dd');if(r&&dd){dd.value=fmt(r);W.exp=dd.value;dd.dispatchEvent(new Event('input'));toast('📅 Letto: '+fmt(r))}else toast('Data non riconosciuta: riprova o scrivila');
+    if(!ocrW)ocrW=await Tesseract.createWorker('eng');
+    const passes=[['bin',true],['inv',true],['gray',false]];
+    for(let i=0;i<passes.length&&!res;i++){
+      toast(`🔎 Cerco la data… (${i+1}/${passes.length})`);await new Promise(r=>setTimeout(r,40));
+      const[mode,wl]=passes[i];
+      await ocrW.setParameters({tessedit_char_whitelist:wl?'0123456789/.-: ':'',tessedit_pageseg_mode:band?'6':'11'});
+      const{data}=await ocrW.recognize(prep(c,mode));const ds=findDates(data.text||'');if(ds.length)res=ds[0];
+    }
+    const dd=$('#dd');
+    if(res&&dd){dd.value=fmt(res);W.exp=dd.value;dd.dispatchEvent(new Event('input'));toast('📅 Data letta: '+fmt(res))}
+    else toast('Nessuna data valida letta (deve essere da oggi in poi): riprova o premi «Salta»');
   }catch(e){toast('Errore OCR: scrivi la data a mano')}
   ocrBusy=false;
 }
+
+/* ---------- apertura diretta lista cena: ?vista=cena&stanza=CODICE ---------- */
+(function(){const q=new URLSearchParams(location.search),r=(q.get('stanza')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  if(r){S.room=r;localStorage.frigomi_room=r}
+  if(q.get('vista')=='cena'){S.view='cena';$('#start').classList.add('hide');$('#cena').classList.remove('hide');connect()}})();
 
 /* ---------- service worker (uso offline) ---------- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
