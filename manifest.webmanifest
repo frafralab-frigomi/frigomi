@@ -1,0 +1,16 @@
+{
+  "name": "FrigoMì • Vinc & Peppe",
+  "short_name": "FrigoMì",
+  "description": "Il frigo condiviso di Vinc e Peppe a Milano",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF7",
+  "theme_color": "#F97316",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
