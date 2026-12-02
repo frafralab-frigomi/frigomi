@@ -142,7 +142,7 @@ ol{padding-left:20px;line-height:1.65}
 <script>
 /* 🔥 FIREBASE: la configurazione si inserisce nel file firebase-config.js (stessa cartella, vedi GUIDA.md).
    Senza configurazione l'app funziona in modalità locale (solo su questo telefono). */
-const firebaseConfig=window.FRIGOMI_FIREBASE||{apiKey:'INSERISCI_API_KEY'};
+const firebaseConfig=window.FRIGOMI_FIREBASE||{apiKey:'AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ'};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P={vinc:{n:'Vinc',img:'vinc.jpg'},peppe:{n:'Peppe',img:'peppe.jpg'}};
@@ -184,11 +184,11 @@ $$('#th,#thS').forEach(b=>b.onclick=()=>setTheme(curTheme()=='dark'?'light':'dar
 
 /* ---------- database condiviso (Firestore) + fallback locale ---------- */
 let unsub=null,fdb=null;
-const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
+const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE-143';
 const col=()=>fdb.collection('rooms').doc(roomId()).collection('items');
 function connect(){
   if(unsub){unsub();unsub=null}
-  const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('INSERISCI')&&window.firebase;
+  const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ')&&window.firebase;
   if(!ok){S.live=false;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
   try{
     if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
