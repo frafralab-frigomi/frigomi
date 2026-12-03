@@ -42,10 +42,11 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 /* ---- header ---- */
 header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border-bottom:1px solid var(--line)}
 .hr{display:flex;align-items:center;gap:5px}.brand{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;overflow:hidden}.brand .lg{position:relative;flex:none;display:block}.t{min-width:0;overflow:hidden}
-#dot,#cdot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--bg);background:#9CA3AF}#dot.on,#cdot.on{background:#22C55E}#dot.off,#cdot.off{background:#F59E0B}.brand img{width:38px;height:38px;border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(234,88,12,.35)}
+#dot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--bg);background:#9CA3AF}#dot.on{background:#22C55E}#dot.off{background:#F59E0B}.brand img{width:38px;height:38px;border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(234,88,12,.35)}
 .t b{font-size:19px;letter-spacing:-.5px;display:block;line-height:1.1}.t small{color:var(--mut);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb{flex:none;position:relative;height:36px;min-width:36px;padding:0 8px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap}
 .hb img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;outline:2px solid var(--o)}#me{padding:0;width:36px}#me img{width:30px;height:30px}#dn{font-size:17px}
+.how{margin-top:16px;background:var(--soft);border-radius:18px;padding:12px 14px}.how summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}.how summary::-webkit-details-marker{display:none}.how summary:after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}.how[open] summary:after{transform:rotate(90deg)}
 .nb{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 10px/14px sans-serif;text-align:center;padding:0 4px;border:2px solid var(--bg);box-sizing:border-box}
 #q{width:100%;margin-top:8px;height:40px;border-radius:14px;border:0;background:var(--soft);padding:0 14px;outline:0;font-size:15px}#q:focus{box-shadow:0 0 0 2px var(--o)}
 main{padding:12px 14px calc(env(safe-area-inset-bottom) + 160px);max-width:640px;margin:auto}
@@ -77,8 +78,8 @@ nav em{position:absolute;top:0;left:55%;min-width:18px;height:18px;border-radius
 @keyframes up{from{transform:translateY(70px);opacity:0}}
 .sh h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
 .steps{display:flex;gap:6px;margin-bottom:12px}.steps button{flex:1;text-align:left;padding:8px 10px;border-radius:14px;background:var(--soft);color:var(--mut);font-size:12px;font-weight:700}.steps button b{display:block;font-size:10px;opacity:.8}.steps .on{background:var(--o);color:#fff}.steps .dn{color:var(--o2)}
-#rd,#vid{width:100%;border-radius:20px;overflow:hidden;background:#000;min-height:150px}#vid{height:200px;object-fit:cover;filter:grayscale(1) contrast(1.8)}
-.cam{position:relative}.cam{border-radius:20px;overflow:hidden}.cam:after{content:"";position:absolute;left:8%;top:33%;width:84%;height:34%;border:2.5px dashed var(--o);border-radius:14px;pointer-events:none}.cam.bc:after{display:none}
+#rd,#vid{width:100%;border-radius:20px;overflow:hidden;background:#000;min-height:150px}#vid{height:230px;object-fit:cover;filter:grayscale(1) contrast(1.8)}
+.cam{position:relative}.cam{border-radius:20px;overflow:hidden}.cam:after{content:"";position:absolute;left:8%;top:28%;width:84%;height:44%;border:2.5px dashed var(--o);border-radius:14px;pointer-events:none}.cam.bc:after{display:none}
 #bv{width:100%;height:270px;object-fit:cover;display:block;background:#000}.hintbar{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;text-align:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
 .it.cr{display:flex;align-items:center;gap:11px;padding:9px 12px;cursor:pointer}.cr .im{width:54px;height:54px;font-size:25px}.cr .in{min-width:0}.cr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.chev{margin-left:auto;color:var(--mut);font-size:22px;line-height:1;flex:none}.r1 .chev{align-self:flex-start;margin-top:4px;transform:rotate(-90deg)}.exp .chev{color:#FECACA}
 #rd video{object-fit:cover!important}
@@ -134,10 +135,6 @@ ol{padding-left:20px;line-height:1.65}
   </nav>
 </section>
 
-<section id="cena" class="hide">
-  <header><div class="hr"><div class="brand"><span class="lg"><img src="logo.jpg" alt="" onerror="this.remove()"><i id="cdot"></i></span><div class="t"><b>Stasera si cucina 🍽️</b><small id="cdate"></small></div></div></div></header>
-  <main id="clist"></main>
-</section>
 <div id="md" class="hide"></div>
 <div id="toast" class="hide"></div>
 
@@ -194,13 +191,15 @@ function connect(){
     }).catch(e=>{S.ready=true;toast(fbErr(e));render()});
   }catch(e){toast('Configurazione Firebase non valida')}
 }
-function fbErr(e){const c=(e&&e.code)||'',m=(e&&e.message)||'';
-  if(/operation-not-allowed|admin-restricted/.test(c))return '⚠️ Firebase: abilita Authentication → Accesso anonimo';
-  if(/permission-denied/.test(c))return '⚠️ Firebase: pubblica le regole Firestore (file firestore.rules)';
-  if(/api-key|referer/i.test(c+m))return '⚠️ Chiave API non valida o bloccata: controlla firebase-config.js e le restrizioni della chiave';
-  if(/failed-precondition|not-found/.test(c))return '⚠️ Firebase: crea il database Firestore';
+function fbErr(e){const c=(e&&e.code)||'',m=(e&&e.message)||'',x=' ['+String(c||m).replace(/^Firebase: /,'').slice(0,80)+']';
+  if(/operation-not-allowed|admin-restricted/.test(c))return '⚠️ Firebase: abilita Authentication → Accesso anonimo'+x;
+  if(/permission-denied/.test(c))return '⚠️ Firebase: pubblica le regole Firestore (file firestore.rules)'+x;
+  if(/referer/i.test(c+m))return '⚠️ La chiave API blocca questo sito: in Google Cloud → Credenziali → la chiave → aggiungi il referrer '+location.origin+'/*'+x;
+  if(/api-key|invalid-api/i.test(c+m))return '⚠️ Chiave API non valida: ricopiala da Firebase → Impostazioni progetto → App Web'+x;
+  if(/blocked/i.test(c+m))return '⚠️ La chiave API non può usare questo servizio: in Google Cloud → Credenziali → Restrizioni API → «Non limitare la chiave»'+x;
+  if(/failed-precondition|not-found/.test(c))return '⚠️ Firebase: crea il database Firestore'+x;
   if(/network|unavailable/.test(c))return '🟡 Rete assente: uso i dati salvati';
-  return '⚠️ Errore Firebase: '+(c||m)}
+  return '⚠️ Errore Firebase'+x}
 function save(it){
   if(S.live){col().doc(it.id).set(it);return}
   const i=S.items.findIndex(x=>x.id==it.id);i<0?S.items.push(it):S.items[i]=it;localStorage.frigomi_local=JSON.stringify(S.items);render();
@@ -213,15 +212,7 @@ function del(it){
 /* ---------- lista prodotti ---------- */
 const matches=i=>{const q=S.q.toLowerCase();return !q||[i.name,i.brand,i.generic,P[i.by]?.n].join(' ').toLowerCase().includes(q)};
 const grp=d=>d<0?'⚠️ Scaduti':d<=3?'🔥 Da consumare presto':d<=7?'📅 Questa settimana':'🗓️ Più avanti';
-function renderCena(){
-  const l=S.items.filter(i=>diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
-  $('#cdate').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-  $('#cdot').className=S.live?(navigator.onLine?'on':'off'):'';
-  const row=i=>{const d=diff(i.expiry),p=P[i.by]||{n:''};return `<article class="it cr ${d<0?'exp':d==0?'today':'soon'}">${i.img?`<img class="im" src="${esc(i.img)}" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}<div class="in"><div class="nm">${esc(i.generic||i.name)}${i.qty>1?' ×'+i.qty:''}</div><div class="mu">${d<0?'⚠️ scaduto da '+(-d)+(-d==1?' giorno':' giorni'):d==0?'🚨 scade oggi':d==1?'scade domani':'scade tra '+d+' giorni'} • ${SEC[i.section]}${p.n?' • '+p.n:''}</div></div></article>`};
-  $('#clist').innerHTML=(!S.ready?'<div class="empty"><big>⏳</big><b>Sincronizzo con il frigo…</b></div>':l.length?`<div class="sech"><h2>${l.length} ${l.length==1?'prodotto da usare':'prodotti da usare'}</h2><p>Scaduti o in scadenza entro 48 ore</p></div>`+l.map(row).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente in scadenza nelle prossime 48 ore</div>')+'<button class="btn" data-go>Apri FrigoMì</button>';
-}
 function render(){
-  if(S.view=='cena'){renderCena();return}
   if(!S.u)return;
   const all=S.items.filter(matches),srt=(a,b)=>a.expiry.localeCompare(b.expiry);
   const by=t=>t=='scad'?all.filter(i=>diff(i.expiry)<=30).sort(srt):all.filter(i=>i.section==t).sort(srt);
@@ -307,24 +298,23 @@ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t
 $('#q').oninput=e=>{S.q=e.target.value;render()};
 
 /* ---------- modali ---------- */
-let scanner=null,stream=null,ocrBusy=false,scanTimer=null;
+let scanner=null,stream=null,ocrBusy=false,scanTimer=null,dateRun=0;
 const md=$('#md');
 function openModal(h){md.innerHTML=`<div class="sh">${h}</div>`;md.classList.remove('hide')}
-async function stopCams(){clearInterval(scanTimer);scanTimer=null;if(scanner){try{await scanner.stop()}catch(e){}scanner=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function stopCams(){dateRun++;clearInterval(scanTimer);scanTimer=null;if(scanner){try{await scanner.stop()}catch(e){}scanner=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function closeModal(){stopCams();md.classList.add('hide');md.innerHTML=''}
 md.onclick=e=>{if(e.target==md)closeModal()};
-$('#clist').onclick=e=>{if(e.target.closest('[data-go]'))location.href=location.origin+location.pathname};
 
-const cenaLink=()=>location.origin+location.pathname+'?vista=cena&stanza='+encodeURIComponent(roomId());
 $('#dn').onclick=()=>{
   const l=S.items.filter(i=>diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
-  openModal(`<h2>🍽️ Cosa cuciniamo stasera?</h2><div class="mu">Scaduti o in scadenza entro 48 ore</div>
-  ${l.length?l.map(i=>{const d=diff(i.expiry);return `<div class="it ${d<0?'exp':'soon'}" style="margin-top:10px"><b>${esc(i.generic||i.name)}</b> ×${i.qty}<div class="mu">${SEC[i.section]} • ${d<0?'scaduto da '+(-d)+' gg':d==0?'scade oggi':'scade tra '+d+' gg'} • messo da ${P[i.by]?.n||'?'}</div></div>`}).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente da salvare stasera</div>'}
-  <h2 style="margin-top:22px;font-size:18px">⏰ Promemoria automatico alle 19:00</h2>
-  <ol><li>Copia il link qui sotto: apre direttamente questa lista (scaduti e in scadenza entro 48 ore).</li><li>Comandi Rapidi → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b> → 19:00 → <b>Ogni giorno</b></li><li>Scegli <b>Chiedi prima di eseguire</b>: alle 19 arriva una notifica e toccandola si apre la lista.</li><li>Come azione aggiungi <b>Apri URL</b> e incolla il link.</li></ol>
-  <button class="btn" id="cp">📋 Copia il link della lista cena</button><button class="btn s" id="cv">👀 Apri ora la lista cena</button><button class="btn s" onclick="closeModal()">Chiudi</button>`);
-  $('#cv').onclick=()=>{location.href=cenaLink()};
-  $('#cp').onclick=()=>{const u=cenaLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
+  const row=i=>{const d=diff(i.expiry),p=P[i.by]||{n:''};return `<article class="it cr ${d<0?'exp':d==0?'today':'soon'}">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}<div class="in"><div class="nm">${esc(i.generic||i.name)}${i.qty>1?' ×'+i.qty:''}</div><div class="mu">${d<0?'⚠️ scaduto da '+(-d)+(-d==1?' giorno':' giorni'):d==0?'🚨 scade oggi':d==1?'scade domani':'scade tra '+d+' giorni'} • ${SEC[i.section]}${p.n?' • '+p.n:''}</div></div></article>`};
+  openModal(`<h2>🔔 Da usare entro 48 ore</h2><div class="mu">Prodotti scaduti o in scadenza nelle prossime 48 ore</div>
+  <div style="margin-top:10px">${l.length?l.map(row).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente in scadenza nelle prossime 48 ore</div>'}</div>
+  <details class="how"><summary>⏰ Come ricevere il promemoria alle 19:00</summary>
+  <ol><li>Apri <b>Comandi Rapidi</b> → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b>.</li><li>Imposta <b>19:00</b> e <b>Ogni giorno</b> → <b>Avanti</b>.</li><li><b>Aggiungi azione</b> → <b>Mostra notifica</b> e scrivi «🍽️ Cosa scade stasera? Apri FrigoMì».</li><li>Disattiva <b>Chiedi prima di eseguire</b> → <b>Fine</b>.</li><li>Alle 19 arriva la notifica: apri FrigoMì dall’icona in Home e questa lista si apre da sola.</li></ol>
+  <button class="btn s" id="cp" style="height:44px">📋 Copia il link di FrigoMì</button></details>
+  <button class="btn s" onclick="closeModal()">Chiudi</button>`);
+  $('#cp').onclick=()=>{const u=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
 };
 $('#st').onclick=()=>{
   openModal(`<h2>⚙️ Impostazioni</h2><div class="mu">Codice Stanza Casa: chi usa lo stesso codice condivide l’inventario.</div>
@@ -336,7 +326,7 @@ $('#st').onclick=()=>{
 
 /* ---------- wizard "+ Aggiungi Cibo" ---------- */
 let W;
-$('#fab').onclick=()=>{W={step:1,code:'',name:'',generic:'',brand:'',img:'',exp:'',section:S.tab=='freezer'||S.tab=='dispensa'?S.tab:'frigo',qty:1,opened:false};wiz()};
+$('#fab').onclick=()=>{warmOcr();W={step:1,code:'',name:'',generic:'',brand:'',img:'',exp:'',section:S.tab=='freezer'||S.tab=='dispensa'?S.tab:'frigo',qty:1,opened:false};wiz()};
 const thumb=(s=96)=>W.img?`<img class="im" src="${esc(W.img)}" style="width:${s}px;height:${s}px" onerror="${imgFail}">`:`<div class="im" style="width:${s}px;height:${s}px">🛒</div>`;
 const stepsBar=n=>`<div class="steps">${['Prodotto','Scadenza','Posizione'].map((t,i)=>`<button data-g="${i+1}" class="${i+1==n?'on':i+1<n?'dn':''}"><b>Step ${i+1}</b>${t}</button>`).join('')}</div>`;
 function go(n){
@@ -361,9 +351,10 @@ function wiz(){
     $('#bf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const t=decodeCanvas(c);t?onCode(t):toast('Codice non letto: riprova più vicino o scrivilo qui sotto')};im.src=URL.createObjectURL(f)};
     startScan();
   }else if(W.step==2){
-    openModal(`${stepsBar(2)}<div class="mu">Metti la data dentro il riquadro tratteggiato e premi «Leggi data»</div>
+    openModal(`${stepsBar(2)}<div class="mu">Metti la data dentro il riquadro: viene letta da sola (anche solo mese/anno o solo anno)</div>
     <div class="cam" style="margin-top:8px"><video id="vid" playsinline muted style="display:block"></video></div>
-    <div class="row"><button class="btn s" id="ocr">📸 Leggi data</button><button class="btn s" id="gal">🖼️ Da galleria</button></div>
+    <div class="mu" id="ds" style="text-align:center;margin-top:8px;min-height:20px"></div>
+    <div class="row"><button class="btn s" id="rs2" style="margin-top:6px">🔄 Riscansiona</button><button class="btn s" id="gal" style="margin-top:6px">🖼️ Da galleria</button></div>
     <input type="file" id="fl" accept="image/*" class="hide">
     <input class="fld big" id="dd" inputmode="numeric" placeholder="GG/MM/AAAA" maxlength="10" value="${esc(W.exp)}" autocomplete="off">
     <div class="mu" id="db" style="text-align:center;margin-top:4px;min-height:18px"></div>
@@ -372,10 +363,10 @@ function wiz(){
     dd.oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2');W.exp=e.target.value;chk()};chk();
     $('#sk').onclick=()=>{W.exp='';W.step=3;wiz()};
     $('#nx').onclick=()=>go(3);$('#bk').onclick=()=>go(1);
-    $('#ocr').onclick=()=>{const v=$('#vid');if(!v||!v.videoWidth)return toast('Fotocamera non pronta');ocr(cropGuide(v),true)};
+    $('#rs2').onclick=async()=>{await stopCams();startDateCam()};
     $('#gal').onclick=()=>$('#fl').click();
-    $('#fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,1600/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ocr(c)};im.src=URL.createObjectURL(f)};
-    navigator.mediaDevices?.getUserMedia({video:{facingMode:'environment'}}).then(s=>{const v=$('#vid');if(!v||W.step!=2){s.getTracks().forEach(t=>t.stop());return}stream=s;v.srcObject=s;v.play()}).catch(()=>{const v=$('#vid');if(v)v.outerHTML='<div class="mu" style="padding:30px 10px;text-align:center">Fotocamera non disponibile: usa la galleria o scrivi la data.</div>'});
+    $('#fl').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);galleryRead(c)};im.src=URL.createObjectURL(f)};
+    startDateCam();
   }else{
     const ex=parseD(W.exp)||today();
     openModal(`${stepsBar(3)}
@@ -456,70 +447,127 @@ async function startScan(){
     cx.drawImage(v,0,0,cv.width,cv.height);const t=decodeCanvas(cv);busy=false;if(t)onCode(t);
   },170);
 }
-/* ---------- OCR data di scadenza ---------- */
-function cropGuide(v){ // ritaglia solo il riquadro tratteggiato (8% / 33% / 84% × 34% del video visibile)
+/* ---------- OCR data di scadenza (automatico) ---------- */
+function cropGuide(v){ // ritaglia il riquadro tratteggiato (8% / 28% / 84% × 44% del video visibile)
   const cw=v.clientWidth,ch=v.clientHeight,vw=v.videoWidth,vh=v.videoHeight,s=Math.max(cw/vw,ch/vh),ox=(vw*s-cw)/2,oy=(vh*s-ch)/2;
-  const sx=(cw*.08+ox)/s,sy=(ch*.33+oy)/s,sw=cw*.84/s,sh=ch*.34/s,k=Math.min(3,1400/sw),c=document.createElement('canvas');
+  const sx=(cw*.08+ox)/s,sy=(ch*.28+oy)/s,sw=cw*.84/s,sh=ch*.44/s,k=Math.min(2.5,1100/sw),c=document.createElement('canvas');
   c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return c}
-function prep(c,mode){ // grigio → contrasto → soglia adattiva (mode: bin | inv | gray)
+function prep(c,mode){ // grigio → contrasto → soglia adattiva. mode: bin | dot (unisce i puntini) | inv (chiaro su scuro) | gray
   const w=c.width,h=c.height,o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0);
-  const im=x.getImageData(0,0,w,h),d=im.data,g=new Float32Array(w*h),hist=new Uint32Array(256);
+  const im=x.getImageData(0,0,w,h),d=im.data,n=w*h,g=new Float32Array(n),hist=new Uint32Array(256);
   for(let i=0,j=0;i<d.length;i+=4,j++){g[j]=d[i]*.299+d[i+1]*.587+d[i+2]*.114;hist[g[j]|0]++}
-  let lo=0,hi=255,a=0;const n=g.length;for(let q=0;q<256;q++){a+=hist[q];if(a>n*.02){lo=q;break}}a=0;for(let q=255;q>=0;q--){a+=hist[q];if(a>n*.02){hi=q;break}}
-  const sc=255/Math.max(40,hi-lo);for(let j=0;j<n;j++)g[j]=Math.max(0,Math.min(255,(g[j]-lo)*sc));
-  if(mode!='gray'){
-    const W1=w+1,I=new Float64Array(W1*(h+1));
-    for(let y=0;y<h;y++){let r=0;for(let xx=0;xx<w;xx++){r+=g[y*w+xx];I[(y+1)*W1+xx+1]=I[y*W1+xx+1]+r}}
-    const R=Math.max(10,Math.round(Math.min(w,h)/8)),out=new Float32Array(n);
-    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const x0=Math.max(0,xx-R),x1=Math.min(w,xx+R+1),y0=Math.max(0,y-R),y1=Math.min(h,y+R+1);
-      const m=(I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0])/((x1-x0)*(y1-y0));out[y*w+xx]=g[y*w+xx]<m-12?0:255}
+  let lo=0,hi=255,a=0;for(let q=0;q<256;q++){a+=hist[q];if(a>n*.003){lo=q;break}}a=0;for(let q=255;q>=0;q--){a+=hist[q];if(a>n*.003){hi=q;break}}
+  const sc=255/Math.max(30,hi-lo);for(let j=0;j<n;j++)g[j]=Math.max(0,Math.min(255,(g[j]-lo)*sc));
+  const W1=w+1,integ=src=>{const I=new Float64Array(W1*(h+1));for(let y=0;y<h;y++){let r=0;for(let xx=0;xx<w;xx++){r+=src[y*w+xx];I[(y+1)*W1+xx+1]=I[y*W1+xx+1]+r}}return I};
+  const mean=(I,xx,y,R)=>{const x0=Math.max(0,xx-R),x1=Math.min(w,xx+R+1),y0=Math.max(0,y-R),y1=Math.min(h,y+R+1);return(I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0])/((x1-x0)*(y1-y0))};
+  if(mode=='loc'){const I=integ(g),R=Math.max(12,Math.round(h/5)),t=new Float32Array(n);let mn=1e9,mx=-1e9;
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const v=g[y*w+xx]-mean(I,xx,y,R);t[y*w+xx]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+    const hh=new Uint32Array(256);for(let j=0;j<n;j++)hh[Math.max(0,Math.min(255,Math.round((t[j]-mn)/(mx-mn||1)*255)))]++;
+    let l2=0,h2=255,q=0;for(let k=0;k<256;k++){q+=hh[k];if(q>n*.01){l2=k;break}}q=0;for(let k=255;k>=0;k--){q+=hh[k];if(q>n*.01){h2=k;break}}
+    const lo2=mn+(mx-mn)*l2/255,hi2=mn+(mx-mn)*h2/255,s2=255/Math.max(1,hi2-lo2);for(let j=0;j<n;j++)g[j]=Math.max(0,Math.min(255,(t[j]-lo2)*s2));
+  }
+  if(mode!='gray'&&mode!='loc'){
+    let src=g;
+    if(mode=='dot'){const I0=integ(g),r=Math.max(2,Math.round(h/110));src=new Float32Array(n);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)src[y*w+xx]=mean(I0,xx,y,r)}
+    const I=integ(src),R=Math.max(12,Math.round(h/5)),out=new Float32Array(n),off=mode=='dot'?6:12;
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)out[y*w+xx]=src[y*w+xx]<mean(I,xx,y,R)-off?0:255;
     g.set(out);
   }
   if(mode=='inv')for(let j=0;j<n;j++)g[j]=255-g[j];
   for(let i=0,j=0;i<d.length;i+=4,j++){d[i]=d[i+1]=d[i+2]=g[j];d[i+3]=255}
   x.putImageData(im,0,0);
-  const f=document.createElement('canvas');f.width=w+48;f.height=h+48;const fx=f.getContext('2d');fx.fillStyle='#fff';fx.fillRect(0,0,f.width,f.height);fx.drawImage(o,24,24);return f}
-const MESI={GEN:1,FEB:2,MAR:3,APR:4,MAG:5,GIU:6,LUG:7,AGO:8,SET:9,OTT:10,NOV:11,DIC:12,JAN:1,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10};
-/* trova tutte le date nel testo e tiene solo quelle da OGGI in poi (max 10 anni); restituisce le ISO ordinate */
+  const f=document.createElement('canvas');f.width=w+60;f.height=h+60;const fx=f.getContext('2d');fx.fillStyle='#fff';fx.fillRect(0,0,f.width,f.height);fx.drawImage(o,30,30);return f}
+const MESI={GEN:1,FEB:2,MAR:3,APR:4,MAG:5,GIU:6,LUG:7,AGO:8,SET:9,OTT:10,NOV:11,DIC:12,JAN:1,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,DEC:12};
+/* trova nel testo date complete (tipo 3), mese/anno (2) o solo anno (1). Tiene solo quelle da OGGI in poi, max 10 anni. */
 function findDates(t){
-  const t0=today(),max=addD(t0,3660),out=[];
-  const add=(d,m,y,monthOnly)=>{y=+y;m=+m;d=+d;if(y<100)y+=2000;if(!(m>=1&&m<=12&&y>=2000&&y<=2100))return;if(monthOnly)d=new Date(y,m,0).getDate();
-    if(!(d>=1&&d<=31))return;const o=new Date(y,m-1,d);if(o.getMonth()!=m-1)return;const k=iso(o);if(k>=t0&&k<=max)out.push(k)};
-  const fix=z=>String(z).replace(/O/g,'0').replace(/[IL]/g,'1');
-  const raw=String(t).toUpperCase();let num=raw.replace(/O/g,'0').replace(/[IL|]/g,'1'),m;
-  const full=/(?:^|\D)(\d{1,2})\s*[\/.\-:\s]\s*(\d{1,2})\s*[\/.\-:\s]\s*(\d{4}|\d{2})(?!\d)/g;
-  while((m=full.exec(num)))add(m[1],m[2],m[3]);
-  num=num.replace(full,' ');
-  const my=/(?:^|\D)(\d{1,2})\s*[\/.\-:]\s*(\d{4}|\d{2})(?!\d)/g;while((m=my.exec(num)))add(1,m[1],m[2],true);
-  const cp=/(?:^|\D)(\d{2})(\d{2})(20\d{2})(?!\d)/g;while((m=cp.exec(num)))add(m[1],m[2],m[3]);
-  const mn=/(?:^|[^A-Z0-9])([0-9OIL]{1,2})?\s*[\/.\-\s]?\s*(GEN|FEB|MAR|APR|MAG|GIU|LUG|AGO|SET|OTT|NOV|DIC|JAN|MAY|JUN|JUL|AUG|SEP|OCT)[A-Z]*\.?\s*[\/.\-\s']?\s*([0-9OIL]{2,4})(?!\d)/g;
-  while((m=mn.exec(raw))){const d=m[1]?fix(m[1]):'',y=fix(m[3]);if(/^\d+$/.test(y)&&(!d||/^\d+$/.test(d)))add(d||1,MESI[m[2]],y,!d)}
-  return [...new Set(out)].sort();
-}
-let ocrW=null;
-async function ocr(c,band){
-  if(ocrBusy)return;if(!window.Tesseract)return toast('OCR non disponibile');
-  ocrBusy=true;let res=null;
-  try{
-    if(!ocrW)ocrW=await Tesseract.createWorker('eng');
-    const passes=[['bin',true],['inv',true],['gray',false]];
-    for(let i=0;i<passes.length&&!res;i++){
-      toast(`🔎 Cerco la data… (${i+1}/${passes.length})`);await new Promise(r=>setTimeout(r,40));
-      const[mode,wl]=passes[i];
-      await ocrW.setParameters({tessedit_char_whitelist:wl?'0123456789/.-: ':'',tessedit_pageseg_mode:band?'6':'11'});
-      const{data}=await ocrW.recognize(prep(c,mode));const ds=findDates(data.text||'');if(ds.length)res=ds[0];
-    }
-    const dd=$('#dd');
-    if(res&&dd){dd.value=fmt(res);W.exp=dd.value;dd.dispatchEvent(new Event('input'));toast('📅 Data letta: '+fmt(res))}
-    else toast('Nessuna data valida letta (deve essere da oggi in poi): riprova o premi «Salta»');
-  }catch(e){toast('Errore OCR: scrivi la data a mano')}
-  ocrBusy=false;
+  const t0=today(),max=addD(t0,3660),out=new Map();
+  const put=(k,ty)=>{if(k&&k>=t0&&k<=max&&(out.get(k)||0)<ty)out.set(k,ty)};
+  const yy=y=>{y=+y;return y<100?y+2000:y};
+  const mk=(y,m,d)=>{y=yy(y);m=+m;d=+d;if(!(y>=2000&&y<=2100&&m>=1&&m<=12&&d>=1))return null;const o=new Date(y,m-1,d);return o.getMonth()==m-1?iso(o):null};
+  const eom=(y,m)=>{y=yy(y);m=+m;return y>=2000&&y<=2100&&m>=1&&m<=12?iso(new Date(y,m,0)):null};
+  const fx=z=>String(z).replace(/O/g,'0').replace(/[IL]/g,'1');
+  let raw=String(t).toUpperCase().replace(/\s+/g,' '),num=raw.replace(/O/g,'0').replace(/[IL|]/g,'1');
+  const blank=(a,b)=>{const bl=' '.repeat(b-a);raw=raw.slice(0,a)+bl+raw.slice(b);num=num.slice(0,a)+bl+num.slice(b)};
+  // cerca TUTTI i match (anche sovrapposti); cb restituisce true se il match è una data valida (allora il testo viene "mangiato")
+  const eat=(useRaw,re,cb)=>{const src=useRaw?raw:num,sp=[];let m;re.lastIndex=0;
+    while((m=re.exec(src))){if(m[0]===''){re.lastIndex++;}if(m[1]!==undefined&&cb(m))sp.push([m.index,m.index+m[1].length])}
+    sp.forEach(([a,b])=>blank(a,b))};
+  const ok=(k,ty)=>{put(k,ty);return !!k};
+  // 1) 15 MAR 2027 · MAR 2027 · OTT 27
+  eat(true,/(?=((?:^|[^A-Z0-9])([0-9OIL]{1,2})?\s*[\/.\-\s]?\s*(GEN|FEB|MAR|APR|MAG|GIU|LUG|AGO|SET|OTT|NOV|DIC|DEC|JAN|MAY|JUN|JUL|AUG|SEP|OCT)[A-Z]*\.?\s*[\/.\-\s']?\s*([0-9OIL]{2,4})(?!\d)))/g,m=>{
+    const d=m[2]?fx(m[2]):'',y=fx(m[4]);if(!/^\d+$/.test(y)||(d&&!/^\d+$/.test(d)))return false;
+    return d?ok(mk(y,MESI[m[3]],d),3):ok(eom(y,MESI[m[3]]),2)});
+  // 2) 2027-03-15
+  eat(false,/(?=((?:^|\D)(20\d{2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?!\d)))/g,m=>ok(mk(m[2],m[3],m[4]),3));
+  // 3) 15/03/2027 · 15.03.27 · 15 03 2027
+  eat(false,/(?=((?:^|\D)(\d{1,2})\s*[\/.\-:,\s]\s*(\d{1,2})\s*[\/.\-:,\s]\s*(\d{4}|\d{2})(?!\d)))/g,m=>ok(mk(m[4],m[3],m[2]),3));
+  // 4) 15032027
+  eat(false,/(?=((?:^|\D)(\d{2})(\d{2})(20\d{2})(?!\d)))/g,m=>ok(mk(m[4],m[3],m[2]),3));
+  // 5) 11/2027 · 11.27 · 03-2027
+  eat(false,/(?=((?:^|\D)(\d{1,2})\s*[\/.\-]\s*(\d{4}|\d{2})(?!\d)))/g,m=>ok(eom(m[3],m[2]),2));
+  // 6) solo anno (2027)
+  eat(false,/(?=((?:^|[^A-Z0-9\/.\-:])(20[2-3]\d)(?!\d)))/g,m=>ok(eom(m[2],12),1));
+  return[...out].map(([k,ty])=>({k,ty}));
 }
 
-/* ---------- apertura diretta lista cena: ?vista=cena&stanza=CODICE ---------- */
-(function(){const q=new URLSearchParams(location.search),r=(q.get('stanza')||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'');
-  if(r){S.room=r;localStorage.frigomi_room=r}
-  if(q.get('vista')=='cena'){S.view='cena';$('#start').classList.add('hide');$('#cena').classList.remove('hide');connect()}})();
+/* ---- lettura automatica: ogni ~secondo un passaggio OCR sul riquadro; accetta con conferma (2 letture) o con 1 lettura molto sicura ---- */
+let ocrW=null,ocrP=null,ocrPsm='6';
+function warmOcr(){if(window.Tesseract&&!ocrW&&!ocrP)ocrP=Tesseract.createWorker('eng').then(async w=>{await w.setParameters({tessedit_char_whitelist:'0123456789/.-: ABCDEFGHIJKLMNOPQRSTUVWXYZ',tessedit_pageseg_mode:'6'});ocrW=w;return w}).catch(()=>{ocrP=null})}
+const DPASS=[['gray',1],['loc',1],['dot',1],['gray',1.5],['loc',.7],['dot',1.5]];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function readOnce(c,i,psm='6'){
+  warmOcr();const w=ocrW||await ocrP;if(!w)throw 0;
+  const[mode,sc]=DPASS[i%DPASS.length];let q=c;
+  if(sc!=1){q=document.createElement('canvas');q.width=Math.round(c.width*sc);q.height=Math.round(c.height*sc);q.getContext('2d').drawImage(c,0,0,q.width,q.height)}
+  if(ocrPsm!=psm){await w.setParameters({tessedit_pageseg_mode:psm});ocrPsm=psm}
+  const{data}=await w.recognize(prep(q,mode));return{dates:findDates(data.text||''),conf:data.confidence||0}}
+function voteStep(votes,cands,conf){
+  for(const c of cands){const v=votes.get(c.k)||{n:0,ty:c.ty,cf:0};v.n++;v.ty=Math.max(v.ty,c.ty);v.cf=Math.max(v.cf,conf);votes.set(c.k,v)}
+  let best=null;
+  for(const[k,v]of votes){const ok=v.n>=(v.ty==1?3:2)||(v.ty==3&&v.cf>=90);if(ok&&(!best||v.ty>best.ty||(v.ty==best.ty&&v.n>best.n)))best={k,...v}}
+  return best}
+function dateDone(k,ty){
+  dateRun++;const dd=$('#dd');if(!dd)return;dd.value=fmt(k);W.exp=dd.value;dd.dispatchEvent(new Event('input'));
+  if(navigator.vibrate)navigator.vibrate(60);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  const e=$('#ds');if(e)e.innerHTML='✅ Data letta: <b>'+fmt(k)+'</b>'+(ty==3?'':ty==2?' (solo mese/anno: uso l’ultimo giorno del mese)':' (solo anno: uso il 31/12)')}
+async function dateLoop(v,run){
+  const votes=new Map(),st=m=>{const e=$('#ds');if(e)e.innerHTML=m};let n=0,last='';
+  st('⏳ Preparo il lettore…');
+  try{warmOcr();await(ocrW||ocrP)}catch(e){}
+  if(!ocrW){st('Lettore non disponibile (serve internet la prima volta): scrivi la data');return}
+  while(run==dateRun&&W.step==2&&$('#vid')===v){
+    if(!v.videoWidth||v.paused){await sleep(250);continue}
+    st('🔎 Cerco la data…'+(last?' <b>'+last+'</b>?':''));
+    let r;try{r=await readOnce(cropGuide(v),n++)}catch(e){await sleep(600);continue}
+    if(run!=dateRun)return;
+    const best=voteStep(votes,r.dates,r.conf);
+    if(best){dateDone(best.k,best.ty);return}
+    if(r.dates.length)last=fmt([...r.dates].sort((a,b)=>b.ty-a.ty)[0].k);
+    if(n%12==0){votes.clear();last=''}
+    await sleep(120);
+  }
+}
+async function startDateCam(){
+  const v=$('#vid'),st=m=>{const e=$('#ds');if(e)e.innerHTML=m};if(!v)return;
+  if(!navigator.mediaDevices?.getUserMedia){st('Fotocamera non disponibile: usa la galleria o scrivi la data');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  catch(e){st('Consenti la fotocamera, usa la galleria o scrivi la data');return}
+  if(W.step!=2||$('#vid')!==v){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+  v.srcObject=stream;v.muted=true;try{await v.play()}catch(e){}
+  try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  dateLoop(v,++dateRun);
+}
+async function galleryRead(c){ // foto dalla galleria: prova i passaggi principali sull'immagine intera
+  const st=m=>{const e=$('#ds');if(e)e.innerHTML=m};dateRun++;st('🔎 Leggo la foto…');
+  try{
+    warmOcr();if(!(ocrW||await ocrP))throw 0;
+    const votes=new Map();let best=null;
+    for(let i=0;i<3;i++){const r=await readOnce(c,i,'11');r.dates.forEach(d=>{const v=votes.get(d.k)||{n:0,ty:d.ty};v.n++;v.ty=Math.max(v.ty,d.ty);votes.set(d.k,v)})}
+    await readOnce(c,0,'6').then(r=>r.dates.forEach(d=>{const v=votes.get(d.k)||{n:0,ty:d.ty};v.n++;v.ty=Math.max(v.ty,d.ty);votes.set(d.k,v)}));
+    for(const[k,v]of votes)if(!best||v.ty>best.ty||(v.ty==best.ty&&v.n>best.n))best={k,...v};
+    best?dateDone(best.k,best.ty):st('Nessuna data valida letta (deve essere da oggi in poi): riprova o scrivila')
+  }catch(e){st('Lettore non disponibile: scrivi la data')}
+}
 
 /* ---------- service worker (uso offline) ---------- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
