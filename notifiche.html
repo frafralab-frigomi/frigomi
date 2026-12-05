@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FrigoMì • Notifiche</title>
+<style>
+/* =====================================================================
+   FrigoMì • NOTIFICHE  (file separato per sviluppi futuri)
+   - Dentro l'app: viene mostrato in un iframe quando tocchi la 🔔 e riceve
+     i prodotti da index.html con postMessage (zero attesa).
+   - Da solo (notifiche.html aperto direttamente): si collega a Firebase da sé.
+   ===================================================================== */
+:root{--bg:#FFFBF7;--card:#fff;--tx:#2B1A10;--mut:#8A7566;--line:#F3E4D6;--o:#F97316;--o2:#EA580C;--soft:#FFF1E6;--red:#DC2626;--sh:0 6px 22px rgba(194,65,12,.09);color-scheme:light}
+:root[data-theme=dark]{--bg:#12100E;--card:#1E1B18;--tx:#F7EEE7;--mut:#A8998C;--line:#2E2924;--soft:#2A1E15;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+body.embed{background:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.95)}
+main{padding:8px 10px calc(env(safe-area-inset-bottom) + 12px);max-width:640px;margin:auto}
+body:not(.embed) main{padding:calc(env(safe-area-inset-top) + 16px) 14px 24px}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
+.mu{color:var(--mut);font-size:13px}
+.it{background:var(--card);border-radius:24px;padding:9px 12px;margin-bottom:12px;border:1.5px solid var(--line);box-shadow:var(--sh)}
+.it.soon{border-left:6px solid var(--o)}.it.today{border:2px solid var(--red)}
+.it.exp{background:#B91C1C;border:3px solid #FCA5A5;color:#fff;box-shadow:0 8px 24px rgba(220,38,38,.45)}.it.exp .mu{color:#FECACA}
+.cr{display:flex;align-items:center;gap:11px}
+.im{width:54px;height:54px;border-radius:18px;background:#fff;border:1px solid var(--line);object-fit:contain;flex:none;display:grid;place-items:center;font-size:25px}
+.in{min-width:0}.nm{font-weight:800;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}.empty big{font-size:54px;display:block;margin-bottom:6px}.empty b{display:block;color:var(--tx);font-size:18px}
+.how{margin-top:16px;background:var(--soft);border-radius:18px;padding:12px 14px}
+.how summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary:after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}.how[open] summary:after{transform:rotate(90deg)}
+ol{padding-left:20px;line-height:1.65}
+.btn{width:100%;height:50px;border-radius:17px;background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;font-weight:800;margin-top:12px}.btn.s{background:var(--soft);color:var(--tx)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h2>🔔 Da usare entro 48 ore</h2>
+  <div class="mu">Prodotti scaduti o in scadenza nelle prossime 48 ore</div>
+  <div id="list" style="margin-top:10px"><div class="empty"><big>⏳</big><b>Carico…</b></div></div>
+
+  <!-- ===== Promemoria alle 19:00 con Comandi Rapidi (chiuso di default) ===== -->
+  <details class="how"><summary>⏰ Come ricevere il promemoria alle 19:00</summary>
+    <ol>
+      <li>Apri <b>Comandi Rapidi</b> → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b>.</li>
+      <li>Imposta <b>19:00</b> e <b>Ogni giorno</b> → <b>Avanti</b>.</li>
+      <li><b>Aggiungi azione</b> → <b>Mostra notifica</b> e scrivi «🍽️ Cosa scade stasera? Apri FrigoMì».</li>
+      <li>Disattiva <b>Chiedi prima di eseguire</b> → <b>Fine</b>.</li>
+      <li>Alle 19 arriva la notifica: apri FrigoMì dall’icona in Home e questa lista si apre da sola.</li>
+    </ol>
+    <button class="btn s" id="cp" style="height:44px">📋 Copia il link di FrigoMì</button>
+  </details>
+
+  <button class="btn s" id="close">Chiudi</button>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+const EMBED=window.parent!==window&&q.has('embed');          // dentro l'app (iframe)
+const SEC={frigo:'❄️ Frigo',freezer:'🧊 Congelatore',dispensa:'🥫 Dispensa'};
+const EM={frigo:'🥗',freezer:'🍦',dispensa:'🍝'};
+const P={vinc:{n:'Vinc'},peppe:{n:'Peppe'}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>iso(new Date());
+const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const diff=s=>Math.round((dt(s)-dt(today()))/864e5);
+const imgFail="this.outerHTML='<div class=im>🍽️</div>'";
+let items=null;
+
+/* ---- tema ---- */
+function setTheme(t){document.documentElement.dataset.theme=t}
+setTheme(q.get('t')||localStorage['frigomi_theme_'+localStorage.frigomi_last_user]||localStorage.frigomi_theme_guest||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+if(EMBED)document.body.classList.add('embed');
+
+/* ---- lista ---- */
+function row(i){
+  const d=diff(i.expiry),p=P[i.by]||{n:''};
+  return `<article class="it cr ${d<0?'exp':d==0?'today':'soon'}">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]||'🍽️'}</div>`}<div class="in"><div class="nm">${esc(i.generic||i.name)}${i.qty>1?' ×'+i.qty:''}</div><div class="mu">${d<0?'⚠️ scaduto da '+(-d)+(-d==1?' giorno':' giorni'):d==0?'🚨 scade oggi':d==1?'scade domani':'scade tra '+d+' giorni'} • ${SEC[i.section]||''}${p.n?' • '+p.n:''}</div></div></article>`;
+}
+function render(){
+  if(!items)return;
+  const l=items.filter(i=>i.expiry&&diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
+  $('#list').innerHTML=l.length?l.map(row).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente in scadenza nelle prossime 48 ore</div>';
+}
+
+/* ---- pulsanti ---- */
+$('#cp').onclick=()=>{const u=location.origin+location.pathname.replace(/[^\/]*$/,'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>alert('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
+$('#close').textContent=EMBED?'Chiudi':'Apri FrigoMì';
+$('#close').onclick=()=>{EMBED?parent.postMessage({type:'close'},location.origin):location.href='./'};
+
+/* ---- dati: dentro l'app arrivano da index.html ---- */
+if(EMBED){
+  addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
+    if(d.type=='items'){items=d.items||[];if(d.theme)setTheme(d.theme);render()}});
+  parent.postMessage({type:'ready'},location.origin);
+}else{
+  /* ---- da solo: si collega a Firebase (stessa stanza dell'app) ---- */
+  const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+  (async()=>{
+    try{
+      await load('firebase-config.js');const c=window.FRIGOMI_FIREBASE;
+      if(!c||!c.projectId||/^INSERISCI/.test(c.projectId))throw 0;
+      await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+      firebase.initializeApp(c);const db=firebase.firestore();db.settings({experimentalForceLongPolling:true,merge:true});
+      const room=(localStorage.frigomi_room||'MILANO-VINC-PEPPE').replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
+      db.collection('rooms').doc(room).collection('items').onSnapshot(sn=>{items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{items=JSON.parse(localStorage.frigomi_local||'[]');render()});
+    }catch(e){items=JSON.parse(localStorage.frigomi_local||'[]');render()}
+  })();
+}
+</script>
+</body>
+</html>

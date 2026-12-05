@@ -17,7 +17,7 @@
 :root[data-theme=dark]{--bg:#12100E;--card:#1E1B18;--tx:#F7EEE7;--mut:#A8998C;--line:#2E2924;--glass:rgba(18,16,14,.78);--soft:#2A1E15;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;transition:background .25s,color .25s;overscroll-behavior-y:none}
-button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;transition:transform .15s}button:active{transform:scale(.95)}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;transition:transform .15s}button:active{transform:scale(.95)}html{touch-action:manipulation}button,.btn{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hide{display:none!important}
 /* ---- start ---- */
 #start{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;background:radial-gradient(110% 55% at 50% 0,var(--soft),var(--bg))}
@@ -91,6 +91,7 @@ nav em{position:absolute;top:0;left:55%;min-width:18px;height:18px;border-radius
 .seg button{height:64px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;margin-top:8px}.seg button.on{border-color:var(--o);background:var(--soft)}
 .tg{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700;gap:10px}.sw{flex:none;width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:.2s}.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.sw.on{background:var(--o)}.sw.on:after{left:25px}
 .sum{background:var(--soft);border-radius:18px;padding:10px 12px;display:flex;gap:12px;align-items:center}.sum .im{width:54px;height:54px}
+#upd{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 8px);z-index:80;max-width:520px;margin:auto;background:#2B1A10;color:#fff;border-radius:18px;padding:10px 10px 10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35)}#upd button{background:var(--o);color:#fff;font-weight:800;border-radius:12px;padding:8px 20px}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 140px);z-index:60;max-width:520px;margin:auto;background:#2B1A10;color:#fff;border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:in .2s}#toast button{color:#FDBA74;font-weight:800;padding:4px 6px}
 ol{padding-left:20px;line-height:1.65}
 .sech{margin:2px 4px 10px}.sech h2{margin:0;font-size:27px;letter-spacing:-.8px}.sech p{margin:2px 0 0;color:var(--mut);font-size:13px}
@@ -137,6 +138,7 @@ ol{padding-left:20px;line-height:1.65}
 
 <div id="md" class="hide"></div>
 <div id="toast" class="hide"></div>
+<div id="upd" class="hide"><span>🔄 Nuova versione disponibile</span><button id="updok">OK</button></div>
 
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -150,6 +152,7 @@ ol{padding-left:20px;line-height:1.65}
 const firebaseConfig=window.FRIGOMI_FIREBASE||{apiKey:'AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ'};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const APP_V='2026.12.04-1'; // cambia ad ogni rilascio: serve per avvisare che c'è una nuova versione
 const P={vinc:{n:'Vinc',img:'vinc.jpg'},peppe:{n:'Peppe',img:'peppe.jpg'}};
 const SEC={frigo:'❄️ Frigo',freezer:'🧊 Congelatore',dispensa:'🥫 Dispensa'};
 const EM={frigo:'🥗',freezer:'🍦',dispensa:'🍝'};
@@ -175,37 +178,55 @@ setTheme(localStorage.frigomi_theme_guest||(matchMedia('(prefers-color-scheme:da
 $$('#th,#thS').forEach(b=>b.onclick=()=>setTheme(curTheme()=='dark'?'light':'dark',true));
 
 /* ---------- database condiviso (Firestore) + fallback locale ---------- */
-let unsub=null,fdb=null;
+let unsub=null,fdb=null,authTried=false,lastRoom='';
 const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
 const col=()=>fdb.collection('rooms').doc(roomId()).collection('items');
+function dbInit(){
+  if(fdb)return true;
+  const c=firebaseConfig;
+  if(!(c&&c.projectId&&!/^INSERISCI/.test(c.projectId)&&window.firebase))return false;
+  try{if(!firebase.apps.length)firebase.initializeApp(c);
+    fdb=firebase.firestore();fdb.settings({experimentalForceLongPolling:true,merge:true});return true}
+  catch(e){fdb=null;toast('⚠️ Configurazione Firebase non valida');return false}
+}
+function listen(){
+  if(unsub){unsub();unsub=null}
+  unsub=col().onSnapshot({includeMetadataChanges:true},sn=>{
+    S.live=!sn.metadata.fromCache;S.ready=true;S.items=sn.docs.map(d=>({...d.data(),id:d.id}));
+    if(S.live)migrateLocal();render()},
+  e=>{
+    if(/permission-denied/.test((e&&e.code)||'')&&!authTried&&firebase.auth){authTried=true;
+      firebase.auth().signInAnonymously().then(listen).catch(x=>{S.live=false;S.ready=true;toast(fbErr(x));render()});return}
+    S.live=false;S.ready=true;toast(fbErr(e));render()});
+}
 function connect(){
   if(unsub){unsub();unsub=null}
-  const ok=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('INSERISCI')&&window.firebase;
-  if(!ok){S.live=false;S.ready=true;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
-  try{
-    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-    fdb=firebase.firestore();
-    try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
-    firebase.auth().signInAnonymously().then(()=>{
-      unsub=col().onSnapshot(sn=>{S.live=true;S.ready=true;S.items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{S.live=false;S.ready=true;toast(fbErr(e));render()});
-    }).catch(e=>{S.ready=true;toast(fbErr(e));render()});
-  }catch(e){toast('Configurazione Firebase non valida')}
+  S.fb=dbInit();
+  if(!S.fb){S.live=false;S.ready=true;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
+  if(lastRoom!==roomId()){S.items=[];lastRoom=roomId()}
+  render();listen();
 }
+/* prodotti rimasti salvati solo sul telefono (quando il database non era ancora raggiunto) → li carica sul database condiviso */
+function migrateLocal(){
+  const raw=localStorage.frigomi_local;if(!raw||!fdb)return;
+  let l=[];try{l=JSON.parse(raw)}catch(e){}
+  localStorage.removeItem('frigomi_local');if(!l.length)return;
+  const b=fdb.batch();l.forEach(it=>{if(it&&it.id)b.set(col().doc(it.id),it)});
+  b.commit().then(()=>toast('☁️ '+l.length+(l.length==1?' prodotto era rimasto':' prodotti erano rimasti')+' solo sul telefono: ora '+(l.length==1?'è condiviso':'sono condivisi'))).catch(e=>{localStorage.frigomi_local=raw;toast(fbErr(e))});
+}
+/* dopo una pausa o senza rete riparte subito (senza aspettare i tempi di attesa di Firestore) */
+function kick(){if(S.fb&&fdb)fdb.disableNetwork().then(()=>fdb.enableNetwork()).catch(()=>{})}
 function fbErr(e){const c=(e&&e.code)||'',m=(e&&e.message)||'',x=' ['+String(c||m).replace(/^Firebase: /,'').slice(0,80)+']';
-  if(/operation-not-allowed|admin-restricted/.test(c))return '⚠️ Firebase: abilita Authentication → Accesso anonimo'+x;
-  if(/permission-denied/.test(c))return '⚠️ Firebase: pubblica le regole Firestore (file firestore.rules)'+x;
-  if(/referer/i.test(c+m))return '⚠️ La chiave API blocca questo sito: in Google Cloud → Credenziali → la chiave → aggiungi il referrer '+location.origin+'/*'+x;
-  if(/api-key|invalid-api/i.test(c+m))return '⚠️ Chiave API non valida: ricopiala da Firebase → Impostazioni progetto → App Web'+x;
-  if(/blocked/i.test(c+m))return '⚠️ La chiave API non può usare questo servizio: in Google Cloud → Credenziali → Restrizioni API → «Non limitare la chiave»'+x;
+  if(/permission-denied|operation-not-allowed|admin-restricted|referer|api-key|invalid-api|blocked/i.test(c+m))return '⚠️ Firebase: pubblica le nuove regole Firestore (file firestore.rules → Firebase → Firestore → Regole)'+x;
   if(/failed-precondition|not-found/.test(c))return '⚠️ Firebase: crea il database Firestore'+x;
-  if(/network|unavailable/.test(c))return '🟡 Rete assente: uso i dati salvati';
+  if(/network|unavailable/.test(c))return '🟡 Rete assente: riprovo da solo';
   return '⚠️ Errore Firebase'+x}
 function save(it){
-  if(S.live){col().doc(it.id).set(it);return}
+  if(S.fb){col().doc(it.id).set(it).catch(e=>toast(fbErr(e)));return}
   const i=S.items.findIndex(x=>x.id==it.id);i<0?S.items.push(it):S.items[i]=it;localStorage.frigomi_local=JSON.stringify(S.items);render();
 }
 function del(it){
-  if(S.live)col().doc(it.id).delete();
+  if(S.fb)col().doc(it.id).delete().catch(e=>toast(fbErr(e)));
   else{S.items=S.items.filter(x=>x.id!=it.id);localStorage.frigomi_local=JSON.stringify(S.items);render()}
 }
 
@@ -214,19 +235,20 @@ const matches=i=>{const q=S.q.toLowerCase();return !q||[i.name,i.brand,i.generic
 const grp=d=>d<0?'⚠️ Scaduti':d<=3?'🔥 Da consumare presto':d<=7?'📅 Questa settimana':'🗓️ Più avanti';
 function render(){
   if(!S.u)return;
+  pushNotif();
   const all=S.items.filter(matches),srt=(a,b)=>a.expiry.localeCompare(b.expiry);
-  const by=t=>t=='scad'?all.filter(i=>diff(i.expiry)<=30).sort(srt):all.filter(i=>i.section==t).sort(srt);
-  const cnt=t=>t=='scad'?S.items.filter(i=>diff(i.expiry)<=30).length:S.items.filter(i=>i.section==t).length;
+  const by=t=>t=='scad'?all.filter(i=>diff(i.expiry)<=7).sort(srt):all.filter(i=>i.section==t).sort(srt);
+  const cnt=t=>t=='scad'?S.items.filter(i=>diff(i.expiry)<=7).length:S.items.filter(i=>i.section==t).length;
   $$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==S.tab);b.querySelector('em').textContent=cnt(b.dataset.t)});
-  $('#sub').textContent='Vinc & Peppe';$('#dot').className=S.live?(navigator.onLine?'on':'off'):'';$('#dot').title=S.live?'Sincronizzazione live':'Modalità locale';
+  $('#sub').textContent='Vinc & Peppe';$('#dot').className=S.live?(navigator.onLine?'on':'off'):(S.fb?'off':'');$('#dot').title=S.live?'Sincronizzazione live':S.fb?'Connessione in corso…':'Modalità locale';
   const u2=S.items.filter(i=>diff(i.expiry)<=2).length;$('#dn').innerHTML='🔔'+(u2?`<b class="nb">${u2}</b>`:'');
   const l=by(S.tab),gs=new Set(l.map(i=>grp(diff(i.expiry)))),multi=gs.size>1;let last='';
   $('#list').innerHTML=head()+(l.length?l.map(i=>{const g=grp(diff(i.expiry));const h=multi&&g!=last?`<div class="gh">${g}</div>`:'';last=g;return h+card(i)}).join(''):
-   `<div class="empty"><big>${S.q?'🔎':S.tab=='scad'?'🎉':'🫙'}</big><b>${S.q?'Nessun risultato':S.tab=='scad'?'Zero sprechi!':'Qui non c’è niente'}</b>${S.q?'Prova con un altro nome':S.tab=='scad'?'Niente scaduto o in scadenza nei prossimi 30 giorni':'Tocca “Aggiungi Cibo” per iniziare'}</div>`);
+   `<div class="empty"><big>${S.q?'🔎':S.tab=='scad'?'🎉':'🫙'}</big><b>${S.q?'Nessun risultato':S.tab=='scad'?'Zero sprechi!':'Qui non c’è niente'}</b>${S.q?'Prova con un altro nome':S.tab=='scad'?'Niente scaduto o in scadenza nei prossimi 7 giorni':'Tocca “Aggiungi Cibo” per iniziare'}</div>`);
 }
-const TT={scad:['In scadenza','Scaduti o in scadenza entro 30 giorni'],frigo:['Frigo','Prodotti freschi e già scongelati'],freezer:['Congelatore','La scorta surgelata'],dispensa:['Dispensa','Tutto fuori frigo']};
+const TT={scad:['In scadenza','Scaduti o in scadenza entro 7 giorni'],frigo:['Frigo','Prodotti freschi e già scongelati'],freezer:['Congelatore','La scorta surgelata'],dispensa:['Dispensa','Tutto fuori frigo']};
 function head(){const[t,s]=TT[S.tab];let x=`<div class="sech"><h2>${t}</h2><p>${s}</p></div>`;
-  if(S.tab=='scad'&&!S.q){const ds=S.items.map(i=>diff(i.expiry)),n=f=>ds.filter(f).length;x+=`<div class="stats"><div class="stat r"><b>${n(d=>d<0)}</b><span>Scaduti</span></div><div class="stat a"><b>${n(d=>d>=0&&d<=2)}</b><span>Entro 48 ore</span></div><div class="stat"><b>${n(d=>d>2&&d<=30)}</b><span>Entro 30 giorni</span></div></div>`}
+  if(S.tab=='scad'&&!S.q){const ds=S.items.map(i=>diff(i.expiry)),n=f=>ds.filter(f).length;x+=`<div class="stats"><div class="stat r"><b>${n(d=>d<0)}</b><span>Scaduti</span></div><div class="stat a"><b>${n(d=>d>=0&&d<=2)}</b><span>Entro 48 ore</span></div><div class="stat"><b>${n(d=>d>2&&d<=7)}</b><span>Entro 7 giorni</span></div></div>`}
   return x}
 function card(i){
   if(S.open==i.id)return cardFull(i);
@@ -289,8 +311,11 @@ function enter(u){
 }
 function dinnerAuto(){const k='frigomi_dinner_'+today()+'_'+S.u;
   if(S.u&&new Date().getHours()>=19&&!localStorage[k]&&md.classList.contains('hide')&&S.items.some(i=>diff(i.expiry)<=2)){localStorage[k]=1;$('#dn').click()}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();setTimeout(dinnerAuto,800)}});
-addEventListener('online',()=>render());addEventListener('offline',()=>{render();toast('🟡 Sei offline: le modifiche si sincronizzano al ritorno della rete')});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  render();setTimeout(dinnerAuto,800);if(Date.now()-hiddenAt>8000)kick();checkUpdate()});
+addEventListener('online',()=>{kick();render()});addEventListener('offline',()=>{render();toast('🟡 Sei offline: le modifiche si sincronizzano al ritorno della rete')});
 function backToStart(){S.u=null;closeModal();$('#app').classList.add('hide');$('#start').classList.remove('hide');if(unsub){unsub();unsub=null}setTheme(localStorage.frigomi_theme_guest||curTheme())}
 $$('.pc').forEach(b=>b.onclick=()=>setTimeout(()=>enter(b.dataset.u),200));
 $('#me').onclick=backToStart;
@@ -299,26 +324,31 @@ $('#q').oninput=e=>{S.q=e.target.value;render()};
 
 /* ---------- modali ---------- */
 let scanner=null,stream=null,ocrBusy=false,scanTimer=null,dateRun=0;
+/* la fotocamera si apre UNA volta sola (un solo permesso) e viene riusata: tra uno step e l'altro viene solo spenta/riaccesa, non chiusa */
+let camStream=null,camP=null;
+function getCam(){
+  if(camStream&&camStream.getVideoTracks().some(t=>t.readyState==='live')){camStream.getVideoTracks().forEach(t=>t.enabled=true);return Promise.resolve(camStream)}
+  if(camP)return camP;
+  camP=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(m=>{
+    camStream=m;camP=null;m.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(camStream===m)camStream=null}));return m},e=>{camP=null;throw e});
+  return camP}
+function camOff(){if(camStream)camStream.getVideoTracks().forEach(t=>t.enabled=false);stream=null}
 const md=$('#md');
 function openModal(h){md.innerHTML=`<div class="sh">${h}</div>`;md.classList.remove('hide')}
-async function stopCams(){dateRun++;clearInterval(scanTimer);scanTimer=null;if(scanner){try{await scanner.stop()}catch(e){}scanner=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function stopCams(){dateRun++;clearInterval(scanTimer);scanTimer=null;if(scanner){try{await scanner.stop()}catch(e){}scanner=null}camOff()}
 function closeModal(){stopCams();md.classList.add('hide');md.innerHTML=''}
 md.onclick=e=>{if(e.target==md)closeModal()};
 
+/* la campanella mostra notifiche.html (file separato) dentro la finestra; i prodotti arrivano da qui con postMessage */
 $('#dn').onclick=()=>{
-  const l=S.items.filter(i=>diff(i.expiry)<=2).sort((a,b)=>a.expiry.localeCompare(b.expiry));
-  const row=i=>{const d=diff(i.expiry),p=P[i.by]||{n:''};return `<article class="it cr ${d<0?'exp':d==0?'today':'soon'}">${i.img?`<img class="im" src="${esc(i.img)}" loading="lazy" onerror="${imgFail}">`:`<div class="im">${EM[i.section]}</div>`}<div class="in"><div class="nm">${esc(i.generic||i.name)}${i.qty>1?' ×'+i.qty:''}</div><div class="mu">${d<0?'⚠️ scaduto da '+(-d)+(-d==1?' giorno':' giorni'):d==0?'🚨 scade oggi':d==1?'scade domani':'scade tra '+d+' giorni'} • ${SEC[i.section]}${p.n?' • '+p.n:''}</div></div></article>`};
-  openModal(`<h2>🔔 Da usare entro 48 ore</h2><div class="mu">Prodotti scaduti o in scadenza nelle prossime 48 ore</div>
-  <div style="margin-top:10px">${l.length?l.map(row).join(''):'<div class="empty"><big>👌</big><b>Tutto sotto controllo</b>Niente in scadenza nelle prossime 48 ore</div>'}</div>
-  <details class="how"><summary>⏰ Come ricevere il promemoria alle 19:00</summary>
-  <ol><li>Apri <b>Comandi Rapidi</b> → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b>.</li><li>Imposta <b>19:00</b> e <b>Ogni giorno</b> → <b>Avanti</b>.</li><li><b>Aggiungi azione</b> → <b>Mostra notifica</b> e scrivi «🍽️ Cosa scade stasera? Apri FrigoMì».</li><li>Disattiva <b>Chiedi prima di eseguire</b> → <b>Fine</b>.</li><li>Alle 19 arriva la notifica: apri FrigoMì dall’icona in Home e questa lista si apre da sola.</li></ol>
-  <button class="btn s" id="cp" style="height:44px">📋 Copia il link di FrigoMì</button></details>
-  <button class="btn s" onclick="closeModal()">Chiudi</button>`);
-  $('#cp').onclick=()=>{const u=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
+  openModal(`<iframe id="nf" src="notifiche.html?embed=1&t=${curTheme()}" title="Notifiche" style="width:100%;height:min(76dvh,680px);border:0;border-radius:18px;background:transparent"></iframe>`);
 };
+function pushNotif(){const f=$('#nf');if(f&&f.contentWindow)f.contentWindow.postMessage({type:'items',items:S.items,theme:curTheme()},location.origin)}
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
+  if(d.type=='ready')pushNotif();else if(d.type=='close')closeModal()});
 $('#st').onclick=()=>{
   openModal(`<h2>⚙️ Impostazioni</h2><div class="mu">Codice Stanza Casa: chi usa lo stesso codice condivide l’inventario.</div>
-  <input class="fld" id="rm" value="${esc(S.room)}" autocapitalize="characters" autocomplete="off"><div class="mu" style="margin-top:8px">${S.live?'🟢 Sincronizzazione live attiva':'📴 Modalità locale: compila firebaseConfig nel codice per la sync live'}</div>
+  <input class="fld" id="rm" value="${esc(S.room)}" autocapitalize="characters" autocomplete="off"><div class="mu" style="margin-top:8px">${S.live?'🟢 Sincronizzazione live attiva':S.fb?'🟡 Connessione al database in corso…':'📴 Modalità locale: compila firebase-config.js per la sync live'}</div>
   <button class="btn" id="sv">Salva stanza</button><button class="btn s" id="sw">🔁 Cambia profilo</button><button class="btn s" onclick="closeModal()">Chiudi</button>`);
   $('#sv').onclick=()=>{const v=$('#rm').value.trim().toUpperCase().replace(/[\/\s]/g,'-')||'MILANO-VINC-PEPPE';S.room=v;localStorage.frigomi_room=v;closeModal();connect();toast('Stanza: '+v)};
   $('#sw').onclick=backToStart;
@@ -326,7 +356,7 @@ $('#st').onclick=()=>{
 
 /* ---------- wizard "+ Aggiungi Cibo" ---------- */
 let W;
-$('#fab').onclick=()=>{warmOcr();W={step:1,code:'',name:'',generic:'',brand:'',img:'',exp:'',section:S.tab=='freezer'||S.tab=='dispensa'?S.tab:'frigo',qty:1,opened:false};wiz()};
+$('#fab').onclick=()=>{setTimeout(warmOcr,1500);W={step:1,code:'',name:'',generic:'',brand:'',img:'',exp:'',section:S.tab=='freezer'||S.tab=='dispensa'?S.tab:'frigo',qty:1,opened:false};wiz()};
 const thumb=(s=96)=>W.img?`<img class="im" src="${esc(W.img)}" style="width:${s}px;height:${s}px" onerror="${imgFail}">`:`<div class="im" style="width:${s}px;height:${s}px">🛒</div>`;
 const stepsBar=n=>`<div class="steps">${['Prodotto','Scadenza','Posizione'].map((t,i)=>`<button data-g="${i+1}" class="${i+1==n?'on':i+1<n?'dn':''}"><b>Step ${i+1}</b>${t}</button>`).join('')}</div>`;
 function go(n){
@@ -428,16 +458,16 @@ function decodeCanvas(c){
   return null;
 }
 function onCode(t){
-  clearInterval(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}
+  clearInterval(scanTimer);scanTimer=null;camOff()
   if(navigator.vibrate)navigator.vibrate(60);W.code=t;const h=$('#bh');if(h)h.textContent='✅ Letto: '+t;lookup(t);
 }
 async function startScan(){
   const v=$('#bv'),h=$('#bh');if(!v)return;
   if(!window.ZXing){h.textContent='Scanner non disponibile: scrivi codice o nome';return}
   if(!navigator.mediaDevices?.getUserMedia){h.textContent='Fotocamera non disponibile: scrivi codice o nome';return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  try{stream=await getCam()}
   catch(e){h.textContent='Consenti la fotocamera oppure scrivi codice o nome';return}
-  if(W.step!=1||!$('#bv')){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+  if(W.step!=1||!$('#bv')){camOff();return}
   v.srcObject=stream;v.muted=true;try{await v.play()}catch(e){}
   try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let busy=false;
@@ -528,7 +558,7 @@ function voteStep(votes,cands,conf){
   return best}
 function dateDone(k,ty){
   dateRun++;const dd=$('#dd');if(!dd)return;dd.value=fmt(k);W.exp=dd.value;dd.dispatchEvent(new Event('input'));
-  if(navigator.vibrate)navigator.vibrate(60);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  if(navigator.vibrate)navigator.vibrate(60);camOff()
   const e=$('#ds');if(e)e.innerHTML='✅ Data letta: <b>'+fmt(k)+'</b>'+(ty==3?'':ty==2?' (solo mese/anno: uso l’ultimo giorno del mese)':' (solo anno: uso il 31/12)')}
 async function dateLoop(v,run){
   const votes=new Map(),st=m=>{const e=$('#ds');if(e)e.innerHTML=m};let n=0,last='';
@@ -550,9 +580,9 @@ async function dateLoop(v,run){
 async function startDateCam(){
   const v=$('#vid'),st=m=>{const e=$('#ds');if(e)e.innerHTML=m};if(!v)return;
   if(!navigator.mediaDevices?.getUserMedia){st('Fotocamera non disponibile: usa la galleria o scrivi la data');return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  try{stream=await getCam()}
   catch(e){st('Consenti la fotocamera, usa la galleria o scrivi la data');return}
-  if(W.step!=2||$('#vid')!==v){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+  if(W.step!=2||$('#vid')!==v){camOff();return}
   v.srcObject=stream;v.muted=true;try{await v.play()}catch(e){}
   try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   dateLoop(v,++dateRun);
@@ -571,10 +601,17 @@ async function galleryRead(c){ // foto dalla galleria: prova i passaggi principa
 
 /* ---------- service worker (uso offline) ---------- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-  const had=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('🔄 Aggiornata! Riapri l’app per usare l’ultima versione')});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
+/* ---------- avviso "nuova versione": compare una volta; premendo OK si aggiorna e non compare più ---------- */
+async function checkUpdate(force){
+  if(!/^https?:$/.test(location.protocol)||!navigator.onLine)return;
+  const now=Date.now();if(!force&&now-(checkUpdate.t||0)<120000)return;checkUpdate.t=now;
+  try{const r=await fetch('index.html?_='+now,{cache:'no-store'});const m=/const APP_V='([^']+)'/.exec(await r.text());const v=m&&m[1];
+    if(v&&v!==APP_V&&localStorage.frigomi_ack!==v){$('#upd').dataset.v=v;$('#upd').classList.remove('hide')}}catch(e){}
+}
+$('#updok').onclick=()=>{localStorage.frigomi_ack=$('#upd').dataset.v||'';$('#upd').classList.add('hide');location.reload()};
+addEventListener('load',()=>setTimeout(()=>checkUpdate(true),4000));
 </script>
 </body>
 </html>
