@@ -152,7 +152,7 @@ ol{padding-left:20px;line-height:1.65}
 const firebaseConfig=window.FRIGOMI_FIREBASE||{apiKey:'AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ'};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const APP_V='2026.12.04-1'; // cambia ad ogni rilascio: serve per avvisare che c'è una nuova versione
+const APP_V='2026.12.04-2'; // cambia ad ogni rilascio: serve per avvisare che c'è una nuova versione
 const P={vinc:{n:'Vinc',img:'vinc.jpg'},peppe:{n:'Peppe',img:'peppe.jpg'}};
 const SEC={frigo:'❄️ Frigo',freezer:'🧊 Congelatore',dispensa:'🥫 Dispensa'};
 const EM={frigo:'🥗',freezer:'🍦',dispensa:'🍝'};
@@ -186,7 +186,7 @@ function dbInit(){
   const c=firebaseConfig;
   if(!(c&&c.projectId&&!/^INSERISCI/.test(c.projectId)&&window.firebase))return false;
   try{if(!firebase.apps.length)firebase.initializeApp(c);
-    fdb=firebase.firestore();fdb.settings({experimentalForceLongPolling:true,merge:true});return true}
+    fdb=firebase.firestore();fdb.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});return true}
   catch(e){fdb=null;toast('⚠️ Configurazione Firebase non valida');return false}
 }
 function listen(){
