@@ -141,18 +141,39 @@ ol{padding-left:20px;line-height:1.65}
 <div id="upd" class="hide"><span>🔄 Nuova versione disponibile</span><button id="updok">OK</button></div>
 
 <script src="firebase-config.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script type="module">
+/* ===== Database condiviso: Firestore OFFLINE-FIRST (stessa logica del sito Aldo Mari) =====
+   - cache locale persistente (IndexedDB) condivisa tra le schede
+   - nessun login: parla direttamente con Firestore
+   - le scritture vanno subito nella cache del telefono e si sincronizzano da sole appena c'è rete */
+if(window.FDB===undefined){
+  try{
+    const V='https://www.gstatic.com/firebasejs/10.12.2/';
+    const [{initializeApp},F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore.js')]);
+    const cfg=window.FRIGOMI_FIREBASE;
+    if(!(cfg&&cfg.projectId&&!/^INSERISCI/.test(cfg.projectId)))throw new Error('config');
+    const app=initializeApp(cfg);let db;
+    try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}
+    catch(e){db=F.getFirestore(app)}
+    const col=r=>F.collection(db,'rooms',r,'items'),dc=(r,id)=>F.doc(db,'rooms',r,'items',id);
+    window.FDB={
+      listen:(r,ok,err)=>F.onSnapshot(col(r),{includeMetadataChanges:true},sn=>ok(sn.docs.map(d=>({...d.data(),id:d.id})),sn.metadata),err),
+      set:(r,it)=>F.setDoc(dc(r,it.id),it),
+      del:(r,id)=>F.deleteDoc(dc(r,id)),
+      batch:(r,l)=>{const b=F.writeBatch(db);l.forEach(it=>b.set(dc(r,it.id),it));return b.commit()},
+      kick:()=>F.disableNetwork(db).then(()=>F.enableNetwork(db)).catch(()=>{})};
+  }catch(e){window.FDB=null}
+}
+dispatchEvent(new Event(window.FDB?'fdb-ready':'fdb-fail'));
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
 <script>
 /* 🔥 FIREBASE: la configurazione si inserisce nel file firebase-config.js (stessa cartella, vedi GUIDA.md).
    Senza configurazione l'app funziona in modalità locale (solo su questo telefono). */
-const firebaseConfig=window.FRIGOMI_FIREBASE||{apiKey:'AIzaSyBbfkIXw3Ul3bCVLSKfCd_Nzu6U_Pl9wBQ'};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const APP_V='2026.12.04-2'; // cambia ad ogni rilascio: serve per avvisare che c'è una nuova versione
+const APP_V='2026.12.05-1'; // cambia ad ogni rilascio: serve per avvisare che c'è una nuova versione
 const P={vinc:{n:'Vinc',img:'vinc.jpg'},peppe:{n:'Peppe',img:'peppe.jpg'}};
 const SEC={frigo:'❄️ Frigo',freezer:'🧊 Congelatore',dispensa:'🥫 Dispensa'};
 const EM={frigo:'🥗',freezer:'🍦',dispensa:'🍝'};
@@ -178,55 +199,45 @@ setTheme(localStorage.frigomi_theme_guest||(matchMedia('(prefers-color-scheme:da
 $$('#th,#thS').forEach(b=>b.onclick=()=>setTheme(curTheme()=='dark'?'light':'dark',true));
 
 /* ---------- database condiviso (Firestore) + fallback locale ---------- */
-let unsub=null,fdb=null,authTried=false,lastRoom='';
+let unsub=null,lastRoom='',connId=0;
 const roomId=()=>S.room.replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
-const col=()=>fdb.collection('rooms').doc(roomId()).collection('items');
-function dbInit(){
-  if(fdb)return true;
-  const c=firebaseConfig;
-  if(!(c&&c.projectId&&!/^INSERISCI/.test(c.projectId)&&window.firebase))return false;
-  try{if(!firebase.apps.length)firebase.initializeApp(c);
-    fdb=firebase.firestore();fdb.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});return true}
-  catch(e){fdb=null;toast('⚠️ Configurazione Firebase non valida');return false}
-}
-function listen(){
+/* aspetta che il modulo Firebase (in alto) sia pronto: eventi fdb-ready / fdb-fail */
+function whenFDB(){return new Promise(res=>{
+  if(window.FDB!==undefined)return res(window.FDB);
+  const f=()=>res(window.FDB||null);addEventListener('fdb-ready',f,{once:true});addEventListener('fdb-fail',f,{once:true});setTimeout(f,12000)})}
+async function connect(){
   if(unsub){unsub();unsub=null}
-  unsub=col().onSnapshot({includeMetadataChanges:true},sn=>{
-    S.live=!sn.metadata.fromCache;S.ready=true;S.items=sn.docs.map(d=>({...d.data(),id:d.id}));
-    if(S.live)migrateLocal();render()},
-  e=>{
-    if(/permission-denied/.test((e&&e.code)||'')&&!authTried&&firebase.auth){authTried=true;
-      firebase.auth().signInAnonymously().then(listen).catch(x=>{S.live=false;S.ready=true;toast(fbErr(x));render()});return}
-    S.live=false;S.ready=true;toast(fbErr(e));render()});
-}
-function connect(){
-  if(unsub){unsub();unsub=null}
-  S.fb=dbInit();
-  if(!S.fb){S.live=false;S.ready=true;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
+  const my=++connId,F=await whenFDB();if(my!==connId)return;
+  S.fb=!!F;
+  if(!F){S.live=false;S.pending=false;S.ready=true;S.items=JSON.parse(localStorage.frigomi_local||'[]');render();return}
   if(lastRoom!==roomId()){S.items=[];lastRoom=roomId()}
-  render();listen();
+  render();
+  /* la lista segue SEMPRE il database locale: anche le modifiche ancora "in attesa" (offline) si vedono subito */
+  unsub=F.listen(roomId(),(items,meta)=>{
+    S.items=items;S.ready=true;S.live=!meta.fromCache;S.pending=meta.hasPendingWrites;
+    if(S.live)migrateLocal();render()},
+  e=>{S.live=false;S.ready=true;toast(fbErr(e));render()});
 }
-/* prodotti rimasti salvati solo sul telefono (quando il database non era ancora raggiunto) → li carica sul database condiviso */
+/* prodotti rimasti salvati solo sul telefono dalle vecchie versioni → li carica sul database condiviso */
 function migrateLocal(){
-  const raw=localStorage.frigomi_local;if(!raw||!fdb)return;
+  const raw=localStorage.frigomi_local;if(!raw||!window.FDB)return;
   let l=[];try{l=JSON.parse(raw)}catch(e){}
   localStorage.removeItem('frigomi_local');if(!l.length)return;
-  const b=fdb.batch();l.forEach(it=>{if(it&&it.id)b.set(col().doc(it.id),it)});
-  b.commit().then(()=>toast('☁️ '+l.length+(l.length==1?' prodotto era rimasto':' prodotti erano rimasti')+' solo sul telefono: ora '+(l.length==1?'è condiviso':'sono condivisi'))).catch(e=>{localStorage.frigomi_local=raw;toast(fbErr(e))});
+  window.FDB.batch(roomId(),l.filter(it=>it&&it.id)).then(()=>toast('☁️ '+l.length+(l.length==1?' prodotto era rimasto':' prodotti erano rimasti')+' solo sul telefono: ora '+(l.length==1?'è condiviso':'sono condivisi'))).catch(e=>{localStorage.frigomi_local=raw;toast(fbErr(e))});
 }
 /* dopo una pausa o senza rete riparte subito (senza aspettare i tempi di attesa di Firestore) */
-function kick(){if(S.fb&&fdb)fdb.disableNetwork().then(()=>fdb.enableNetwork()).catch(()=>{})}
+function kick(){if(window.FDB)window.FDB.kick()}
 function fbErr(e){const c=(e&&e.code)||'',m=(e&&e.message)||'',x=' ['+String(c||m).replace(/^Firebase: /,'').slice(0,80)+']';
   if(/permission-denied|operation-not-allowed|admin-restricted|referer|api-key|invalid-api|blocked/i.test(c+m))return '⚠️ Firebase: pubblica le nuove regole Firestore (file firestore.rules → Firebase → Firestore → Regole)'+x;
   if(/failed-precondition|not-found/.test(c))return '⚠️ Firebase: crea il database Firestore'+x;
   if(/network|unavailable/.test(c))return '🟡 Rete assente: riprovo da solo';
   return '⚠️ Errore Firebase'+x}
 function save(it){
-  if(S.fb){col().doc(it.id).set(it).catch(e=>toast(fbErr(e)));return}
+  if(window.FDB){window.FDB.set(roomId(),it).catch(e=>toast(fbErr(e)));return}
   const i=S.items.findIndex(x=>x.id==it.id);i<0?S.items.push(it):S.items[i]=it;localStorage.frigomi_local=JSON.stringify(S.items);render();
 }
 function del(it){
-  if(S.fb)col().doc(it.id).delete().catch(e=>toast(fbErr(e)));
+  if(window.FDB)window.FDB.del(roomId(),it.id).catch(e=>toast(fbErr(e)));
   else{S.items=S.items.filter(x=>x.id!=it.id);localStorage.frigomi_local=JSON.stringify(S.items);render()}
 }
 
@@ -240,7 +251,7 @@ function render(){
   const by=t=>t=='scad'?all.filter(i=>diff(i.expiry)<=7).sort(srt):all.filter(i=>i.section==t).sort(srt);
   const cnt=t=>t=='scad'?S.items.filter(i=>diff(i.expiry)<=7).length:S.items.filter(i=>i.section==t).length;
   $$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==S.tab);b.querySelector('em').textContent=cnt(b.dataset.t)});
-  $('#sub').textContent='Vinc & Peppe';$('#dot').className=S.live?(navigator.onLine?'on':'off'):(S.fb?'off':'');$('#dot').title=S.live?'Sincronizzazione live':S.fb?'Connessione in corso…':'Modalità locale';
+  $('#sub').textContent='Vinc & Peppe';$('#dot').className=S.fb?(S.live&&!S.pending&&navigator.onLine?'on':'off'):'';$('#dot').title=S.fb?(S.live&&!S.pending&&navigator.onLine?'Sincronizzato':navigator.onLine?'Sincronizzo…':'Offline: salvo sul telefono'):'Modalità locale';
   const u2=S.items.filter(i=>diff(i.expiry)<=2).length;$('#dn').innerHTML='🔔'+(u2?`<b class="nb">${u2}</b>`:'');
   const l=by(S.tab),gs=new Set(l.map(i=>grp(diff(i.expiry)))),multi=gs.size>1;let last='';
   $('#list').innerHTML=head()+(l.length?l.map(i=>{const g=grp(diff(i.expiry));const h=multi&&g!=last?`<div class="gh">${g}</div>`:'';last=g;return h+card(i)}).join(''):
@@ -315,7 +326,7 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hiddenAt=Date.now();return}
   render();setTimeout(dinnerAuto,800);if(Date.now()-hiddenAt>8000)kick();checkUpdate()});
-addEventListener('online',()=>{kick();render()});addEventListener('offline',()=>{render();toast('🟡 Sei offline: le modifiche si sincronizzano al ritorno della rete')});
+addEventListener('online',()=>{kick();render();toast('🟢 Di nuovo online: sincronizzo…')});addEventListener('offline',()=>{render();toast('🟡 Sei offline: le modifiche si sincronizzano al ritorno della rete')});
 function backToStart(){S.u=null;closeModal();$('#app').classList.add('hide');$('#start').classList.remove('hide');if(unsub){unsub();unsub=null}setTheme(localStorage.frigomi_theme_guest||curTheme())}
 $$('.pc').forEach(b=>b.onclick=()=>setTimeout(()=>enter(b.dataset.u),200));
 $('#me').onclick=backToStart;
@@ -348,7 +359,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.da
   if(d.type=='ready')pushNotif();else if(d.type=='close')closeModal()});
 $('#st').onclick=()=>{
   openModal(`<h2>⚙️ Impostazioni</h2><div class="mu">Codice Stanza Casa: chi usa lo stesso codice condivide l’inventario.</div>
-  <input class="fld" id="rm" value="${esc(S.room)}" autocapitalize="characters" autocomplete="off"><div class="mu" style="margin-top:8px">${S.live?'🟢 Sincronizzazione live attiva':S.fb?'🟡 Connessione al database in corso…':'📴 Modalità locale: compila firebase-config.js per la sync live'}</div>
+  <input class="fld" id="rm" value="${esc(S.room)}" autocapitalize="characters" autocomplete="off"><div class="mu" style="margin-top:8px">${S.fb?(S.live&&!S.pending&&navigator.onLine?'🟢 Sincronizzato: tutto è sul database condiviso':navigator.onLine?'🟡 Sincronizzo con il database…':'📴 Offline: salvo sul telefono, si sincronizza appena torni online'):'📴 Modalità locale: compila firebase-config.js per la sync live'}</div>
   <button class="btn" id="sv">Salva stanza</button><button class="btn s" id="sw">🔁 Cambia profilo</button><button class="btn s" onclick="closeModal()">Chiudi</button>`);
   $('#sv').onclick=()=>{const v=$('#rm').value.trim().toUpperCase().replace(/[\/\s]/g,'-')||'MILANO-VINC-PEPPE';S.room=v;localStorage.frigomi_room=v;closeModal();connect();toast('Stanza: '+v)};
   $('#sw').onclick=backToStart;

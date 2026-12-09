@@ -107,11 +107,12 @@ if(EMBED){
     try{
       await load('firebase-config.js');const c=window.FRIGOMI_FIREBASE;
       if(!c||!c.projectId||/^INSERISCI/.test(c.projectId))throw 0;
-      await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-      await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
-      firebase.initializeApp(c);const db=firebase.firestore();db.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});
+      const V='https://www.gstatic.com/firebasejs/10.12.2/';
+      const [{initializeApp},F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore.js')]);
+      const app=initializeApp(c);let db;
+      try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
       const room=(localStorage.frigomi_room||'MILANO-VINC-PEPPE').replace(/[^A-Z0-9_-]/gi,'').toUpperCase()||'MILANO-VINC-PEPPE';
-      db.collection('rooms').doc(room).collection('items').onSnapshot(sn=>{items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{items=JSON.parse(localStorage.frigomi_local||'[]');render()});
+      F.onSnapshot(F.collection(db,'rooms',room,'items'),{includeMetadataChanges:true},sn=>{items=sn.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{items=JSON.parse(localStorage.frigomi_local||'[]');render()});
     }catch(e){items=JSON.parse(localStorage.frigomi_local||'[]');render()}
   })();
 }
