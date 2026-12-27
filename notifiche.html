@@ -28,11 +28,6 @@ h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
 .im{width:54px;height:54px;border-radius:18px;background:#fff;border:1px solid var(--line);object-fit:contain;flex:none;display:grid;place-items:center;font-size:25px}
 .in{min-width:0}.nm{font-weight:800;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{text-align:center;color:var(--mut);padding:40px 20px}.empty big{font-size:54px;display:block;margin-bottom:6px}.empty b{display:block;color:var(--tx);font-size:18px}
-.how{margin-top:16px;background:var(--soft);border-radius:18px;padding:12px 14px}
-.how summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.how summary::-webkit-details-marker{display:none}
-.how summary:after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}.how[open] summary:after{transform:rotate(90deg)}
-ol{padding-left:20px;line-height:1.65}
 .btn{width:100%;height:50px;border-radius:17px;background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;font-weight:800;margin-top:12px}.btn.s{background:var(--soft);color:var(--tx)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -42,18 +37,6 @@ ol{padding-left:20px;line-height:1.65}
   <h2>🔔 Da usare entro 48 ore</h2>
   <div class="mu">Prodotti scaduti o in scadenza nelle prossime 48 ore</div>
   <div id="list" style="margin-top:10px"><div class="empty"><big>⏳</big><b>Carico…</b></div></div>
-
-  <!-- ===== Promemoria alle 19:00 con Comandi Rapidi (chiuso di default) ===== -->
-  <details class="how"><summary>⏰ Come ricevere il promemoria alle 19:00</summary>
-    <ol>
-      <li>Apri <b>Comandi Rapidi</b> → <b>Automazione</b> → <b>+</b> → <b>Ora del giorno</b>.</li>
-      <li>Imposta <b>19:00</b> e <b>Ogni giorno</b> → <b>Avanti</b>.</li>
-      <li><b>Aggiungi azione</b> → <b>Mostra notifica</b> e scrivi «🍽️ Cosa scade stasera? Apri FrigoMì».</li>
-      <li>Disattiva <b>Chiedi prima di eseguire</b> → <b>Fine</b>.</li>
-      <li>Alle 19 arriva la notifica: apri FrigoMì dall’icona in Home e questa lista si apre da sola.</li>
-    </ol>
-    <button class="btn s" id="cp" style="height:44px">📋 Copia il link di FrigoMì</button>
-  </details>
 
   <button class="btn s" id="close">Chiudi</button>
 </main>
@@ -91,7 +74,6 @@ function render(){
 }
 
 /* ---- pulsanti ---- */
-$('#cp').onclick=()=>{const u=location.origin+location.pathname.replace(/[^\/]*$/,'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>alert('Link copiato ✅')).catch(()=>prompt('Copia il link:',u))};
 $('#close').textContent=EMBED?'Chiudi':'Apri FrigoMì';
 $('#close').onclick=()=>{EMBED?parent.postMessage({type:'close'},location.origin):location.href='./'};
 
