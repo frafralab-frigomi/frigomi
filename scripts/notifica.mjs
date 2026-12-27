@@ -50,7 +50,7 @@ const gruppi = [
 let body = gruppi.map(([t, l]) => `${t}: ${l.map(nome).join(', ')}`).join(' · ');
 if (body.length > 170) body = body.slice(0, 167).replace(/[,·:]?\s*[^,·:\s]*$/, '') + '…';
 const n = prodotti.length;
-const payload = JSON.stringify({ title: `🍽️ FrigoMì • ${n} ${n == 1 ? 'prodotto' : 'prodotti'} da usare`, body, tag: 'frigomi-' + oggi, url: './' });
+const payload = JSON.stringify({ title: `🍽️ FrigoMì • ${n} ${n == 1 ? 'prodotto' : 'prodotti'} da usare`});
 
 /* ---- invio ---- */
 webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
