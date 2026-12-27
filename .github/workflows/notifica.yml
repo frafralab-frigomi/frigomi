@@ -1,0 +1,33 @@
+name: Notifica 19:00
+
+# Ogni sera alle 19:00 (ora di Milano) manda una notifica push ai telefoni con FrigoMì sulla Home
+# se ci sono prodotti scaduti o in scadenza entro 48 ore. Se non c'è nulla, non invia niente.
+# GitHub usa l'ora UTC: per questo il programma parte due volte (ora legale e solare); lo script
+# controlla da solo che a Milano siano davvero le 19 (GitHub può ritardare l'avvio di qualche minuto).
+on:
+  schedule:
+    - cron: '0 17 * * *'   # 19:00 ora legale (estate)
+    - cron: '0 18 * * *'   # 19:00 ora solare (inverno)
+  workflow_dispatch:       # tasto "Run workflow" per fare una PROVA subito
+    inputs:
+      prova:
+        description: "Invia subito, ignorando l'orario"
+        type: boolean
+        default: true
+
+jobs:
+  invia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3.6.7
+      - run: node scripts/notifica.mjs
+        env:
+          PROJECT_ID: frigomi
+          ROOM: MILANO-VINC-PEPPE          # <-- se cambi il Codice Stanza nell'app, cambialo anche qui
+          VAPID_PUBLIC_KEY: BK8iSG22yyygt6CjO5CJNVuWL1PjIqeliUXTlobCpu16Zl_SHN7PbRhLGWOLRQp3t3vt5Q3kKLvOV0w8HnoS9wc
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.prova }}
